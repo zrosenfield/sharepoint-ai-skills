@@ -1,0 +1,73 @@
+[
+ {
+  "Title": "Woodgrove: legal-first problem",
+  "Customer": "woodgrove",
+  "Storyline": "content-to-work",
+  "SceneKey": "tension",
+  "Change": "Rewrite",
+  "Body": "Woodgrove's legal team reviews thousands of contracts a year across three systems, and nobody trusts the file names. When AI pulls from that, the answers suffer.",
+  "Reason": "Lead with the contract pain the GC raised in discovery."
+ },
+ {
+  "Title": "Woodgrove: skip the agents scene",
+  "Customer": "woodgrove",
+  "Storyline": "content-to-work",
+  "SceneKey": "agents",
+  "Change": "Hide",
+  "Reason": "Audience is legal ops, not IT."
+ },
+ {
+  "Title": "Woodgrove: renewal number",
+  "Customer": "woodgrove",
+  "Storyline": "content-to-work",
+  "SceneKey": "lift",
+  "Change": "Add after",
+  "SceneType": "Big numbers",
+  "Kicker": "Contract renewals",
+  "Heading": "Every renewal flagged a quarter early.",
+  "Body": "the demo assistant tags each contract as it lands and surfaces the renewals that need counsel, months before the deadline.",
+  "Visual": "90 days | earlier renewal flags\nEvery | contract tagged on arrival\n1 | place to ask",
+  "Reason": "The customer's own goal, as a scene."
+ },
+ {
+  "Title": "Zava: Rewrite The incident",
+  "Customer": "zava-rewind",
+  "Storyline": "agent-rewind",
+  "SceneKey": "incident",
+  "Change": "Rewrite",
+  "Heading": "Three days before Black Friday, the promo agent went off script.",
+  "Body": "Overnight, Zava's promo pricing agent rewrote 1,240 price files and posted to three store channels. By 6 AM, store managers were reporting the wrong prices. IT has to find what changed and fix it before the doors open.",
+  "Narration": "Three days before Black Friday, Zava's promo pricing agent went off script. Overnight it rewrote twelve hundred price files, and store managers noticed at six in the morning.",
+  "Reason": "Retail framing: the risk lands on store opening, at peak season. Illustrative figures."
+ },
+ {
+  "Title": "Zava: Rewrite Prioritized recovery",
+  "Customer": "zava-rewind",
+  "Storyline": "agent-rewind",
+  "SceneKey": "priority",
+  "Change": "Rewrite",
+  "Heading": "The stores opening next come back first.",
+  "Body": "Prioritized recovery restores the most recently edited, business-critical sites first: this week's promo and store-ops sites, then the rest. What good looks like: every agent change visible, and any bad change undone before stores open.",
+  "Reason": "Ties prioritized recovery to Zava's store opening times."
+ },
+ {
+  "Title": "Retail: Rewrite The incident",
+  "Customer": "industry:Retail",
+  "Storyline": "agent-rewind",
+  "SceneKey": "incident",
+  "Change": "Rewrite",
+  "Heading": "Overnight, a pricing agent went off script.",
+  "Body": "{{pain}} Picture it at {{short}}: by the time stores open, managers are reporting wrong prices and missing promo content across store sites and channels. IT has to find what changed and fix it before customers notice.",
+  "Reason": "Retail industry version, set by marketing for every retail customer."
+ },
+ {
+  "Title": "Financial services: Rewrite The incident",
+  "Customer": "industry:Financial services",
+  "Storyline": "agent-rewind",
+  "SceneKey": "incident",
+  "Change": "Rewrite",
+  "Heading": "Overnight, an agent rewrote client records.",
+  "Body": "{{pain}} Picture it at {{short}}: loan files and client records changed across sites and mailboxes before the morning audit. Risk has to show exactly what changed, and put it back.",
+  "Reason": "Financial services industry version, set by marketing."
+ }
+]

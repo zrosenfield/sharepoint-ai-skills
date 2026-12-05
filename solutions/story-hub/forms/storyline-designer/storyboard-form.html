@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review the storyboard</title>
+<style>
+:root{--ink:#14162B;--sub:#5D6080;--line:#E4E6F0;--soft:#F6F7FB;--acc:#5B4BDB;--good:#0F7B5F}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.top .found{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.hero{border-radius:18px;padding:26px 28px;color:#fff;background:radial-gradient(60% 80% at 90% 10%,#3B2F9E 0,transparent 70%),radial-gradient(50% 70% at 0% 100%,#0B6E9E 0,transparent 70%),#0B0F1E}
+.hero .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#AEB8FF}
+.hero h1{margin:8px 0 6px;font:700 34px/1.05 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.02em}
+.hero h1 span{display:block;background:linear-gradient(90deg,#35B6FF,#B880FF 55%,#FF7A80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;max-width:640px;color:#C9D2F2}
+.strip{display:flex;gap:4px;margin-top:16px}.strip i{flex:1;height:8px;border-radius:4px;background:var(--c)}
+section{margin-top:22px}
+.q{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.q .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:600}
+.q h2{margin:0;font-size:15px;font-weight:650}.q .hint{color:var(--sub);font-size:12.5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+@media (max-width:760px){.row2,.row3{grid-template-columns:1fr}}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:var(--sub)}
+input[type=text],textarea,select{width:100%;padding:8px 11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:52px;resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,75,219,.12)}
+.scn{display:grid;grid-template-columns:150px 1fr;gap:16px;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+.scn.out{opacity:.45}
+@media (max-width:760px){.scn{grid-template-columns:1fr}}
+.thumb{border-radius:12px;aspect-ratio:4/3;background:#0B0F1E;position:relative;overflow:hidden;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end}
+.thumb .num{position:absolute;top:8px;left:10px;font:700 12px "Segoe UI";opacity:.8}
+.thumb .ty{font-size:11px;font-weight:700;letter-spacing:.06em}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.flags{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;font-weight:600}
+.flags label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.why{font-size:12px;color:var(--good);margin:-2px 0 8px}
+.warn{font-size:12px;color:#8A5300;background:#FDF8EF;border:1px solid #F3E3C4;border-radius:8px;padding:6px 9px;margin-bottom:8px}
+details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--acc);margin:4px 0}
+.build{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.build .txt{flex:1;min-width:240px}.build .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#B9B4D6}.build .sent{margin-top:4px;font-size:14.5px}
+button,input[type=submit]{font:600 14px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:linear-gradient(90deg,#5B4BDB,#0078D4);box-shadow:0 6px 18px -6px rgba(91,75,219,.6)}
+button:hover,input[type=submit]:hover{transform:translateY(-1px)}
+body>button,body>input[type=submit],form>button,form>input[type=submit],.wrap+button,.wrap~button{display:block;margin:14px auto 22px}
+</style>
+</head>
+<body>
+<!-- Copilot fills this block. Nothing else in the file changes. -->
+<script type="application/json" id="form-data">
+{
+ "itemId": null,
+ "title": "Put your content to work",
+ "slug": "content-to-work",
+ "product": "Fictional content workflow",
+ "sellerName": "Story Hub demo",
+ "description": "",
+ "headline1": "Put {{short}}'s content",
+ "headline2": "to work.",
+ "lede": "{{hook}} Scroll at your own pace, or press play and let it run.",
+ "openingNarration": "",
+ "defaults": "hook: A three-minute story for {{short}}.",
+ "defaultLook": "Signature",
+ "sources": "Fictional demonstration data, not a vendor product claim.",
+ "brief": "From an independently authored fictional sample brief",
+ "sceneTypes": [
+  "Big numbers",
+  "Messy pile",
+  "Sorted columns",
+  "Before and after",
+  "Make something",
+  "Flow with checkpoints",
+  "Hub and spokes",
+  "Page assembles",
+  "Network",
+  "Shield",
+  "Three stages",
+  "Choices"
+ ],
+ "screens": [
+  "None",
+  "Document library",
+  "Assistant chat",
+  "Approval",
+  "Knowledge base",
+  "Live page",
+  "Image"
+ ],
+ "looks": [
+  "Signature",
+  "Aurora",
+  "Atmospheric Precision",
+  "Exuberant Expression",
+  "Interactive Systems",
+  "Typographic Impact",
+  "Controlled Disruption",
+  "Geometric Wit"
+ ],
+ "scenes": [
+  {
+   "key": "hook",
+   "type": "Big numbers",
+   "kicker": "The context",
+   "heading": "A fictional team starts with 120 files.",
+   "body": "This independently authored example uses invented files and counts to demonstrate the scene format.",
+   "narration": "",
+   "stat1Value": "",
+   "stat1Label": "",
+   "source": "Fictional demonstration data; not usage statistics or product performance.",
+   "visual": "120 | fictional sample files",
+   "screen": "None",
+   "sellerEditable": true,
+   "optional": false,
+   "why": "",
+   "warn": ""
+  }
+ ],
+ "notes": ""
+}
+</script>
+
+<div class="wrap" id="app">
+  <div class="top"><span>Review the storyboard</span><span class="found" id="found"></span></div>
+  <div class="hero"><div class="k" id="h_prod"></div><h1 id="h_t"></h1><p id="h_lede"></p><div class="strip" id="strip"></div></div>
+
+  <section>
+    <div class="q"><div class="n">1</div><h2>The storyline</h2><span class="hint">Use {{short}} and other tokens where the customer's words belong</span></div>
+    <div class="row2">
+      <div class="fld"><label for="f_title">Title</label><input type="text" name="title" id="f_title"></div>
+      <div class="fld"><label for="f_product">Product</label><input type="text" name="product" id="f_product"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label for="f_h1">Headline line 1</label><input type="text" name="headline1" id="f_h1"></div>
+      <div class="fld"><label for="f_h2">Headline line 2 (in the accent)</label><input type="text" name="headline2" id="f_h2"></div>
+    </div>
+    <div class="fld"><label for="f_lede">Opening words</label><textarea name="lede" id="f_lede"></textarea></div>
+    <div class="row2">
+      <div class="fld"><label for="f_desc">Description (for sellers)</label><textarea name="description" id="f_desc"></textarea></div>
+      <div class="fld"><label for="f_def">Token defaults (name: words, one per line)</label><textarea name="defaults" id="f_def"></textarea></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label for="f_look">Default look</label><select name="default_look" id="f_look"></select></div>
+      <div class="fld"><label for="f_seller">Seller name in the lockup</label><input type="text" name="seller_name" id="f_seller"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">2</div><h2>Scenes</h2><span class="hint">Untick a scene to leave it out. Seller editable scenes can be personalized per customer.</span></div>
+    <div id="scenes"></div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">3</div><h2>Sources</h2><span class="hint">One per line; shown in the story's Sources and notes</span></div>
+    <div class="fld"><textarea name="sources" id="f_src" style="min-height:80px"></textarea></div>
+    <div class="warn" id="notes" hidden></div>
+  </section>
+
+  <div class="build"><div class="txt" aria-live="polite"><div class="lbl">Copilot will</div><div class="sent" id="sentence"></div></div><button type="submit" id="go">Save as a draft storyline</button></div>
+  <input type="hidden" name="item_id" id="h_item">
+  <input type="hidden" name="slug" id="h_slug">
+  <input type="hidden" name="opening_narration" id="h_open">
+  <input type="hidden" name="scenes_json" id="h_scenes">
+</div>
+
+<script>
+(function(){
+  var d; try{ d = JSON.parse(document.getElementById('form-data').textContent); }catch(e){ return; }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var TC={"Big numbers":"#35B6FF","Messy pile":"#FFB900","Sorted columns":"#22D3C5","Before and after":"#5AD6A0","Make something":"#0194EC","Flow with checkpoints":"#AA59F8","Hub and spokes":"#00A2AE","Page assembles":"#FA686B","Network":"#8C9AFF","Shield":"#FFC845","Three stages":"#B880FF","Choices":"#FF7A80"};
+  function glyph(t,c){ var s='<svg viewBox="0 0 120 90" aria-hidden="true">', i;
+    if(t==='Before and after'){ for(i=0;i<5;i++){ var h=18+i*9; s+='<rect x="'+(14+i*20)+'" y="'+(70-h)+'" width="10" height="'+h+'" rx="2" fill="'+c+'" opacity=".9"/><rect x="'+(14+i*20)+'" y="'+(70-h)+'" width="10" height="'+(h*.55)+'" rx="2" fill="#fff" opacity=".35"/>'; } }
+    else if(t==='Messy pile'){ for(i=0;i<40;i++){ var x=20+((i*37)%80), y=40+((i*23)%30); s+='<rect x="'+x+'" y="'+y+'" width="6" height="8" fill="'+(i%9?'#7A86B4':'#FF3B5C')+'" opacity=".8" transform="rotate('+(i*13%40-20)+' '+x+' '+y+')"/>'; } }
+    else if(t==='Hub and spokes'||t==='Network'){ s+='<circle cx="60" cy="40" r="12" fill="'+c+'"/>'; for(i=0;i<5;i++){ var a=i/5*6.28; s+='<line x1="60" y1="40" x2="'+(60+Math.cos(a)*38)+'" y2="'+(40+Math.sin(a)*26)+'" stroke="'+c+'" opacity=".5"/><circle cx="'+(60+Math.cos(a)*38)+'" cy="'+(40+Math.sin(a)*26)+'" r="4" fill="#fff"/>'; } }
+    else if(t==='Three stages'){ for(i=0;i<3;i++) s+='<ellipse cx="'+(28+i*32)+'" cy="'+(64-i*16)+'" rx="'+(10+i*3)+'" ry="4" fill="'+c+'"/>'; }
+    else if(t==='Choices'){ for(i=0;i<4;i++) s+='<circle cx="'+(22+i*25)+'" cy="40" r="9" fill="none" stroke="'+c+'" stroke-width="2.5"/>'; }
+    else if(t==='Shield'){ s+='<path d="M20 70 A40 40 0 0 1 100 70" fill="none" stroke="'+c+'" stroke-width="3"/>'; for(i=0;i<4;i++) s+='<rect x="'+(34+i*14)+'" y="'+(46-i*3)+'" width="6" height="'+(24+i*3)+'" fill="#fff" opacity=".6"/>'; }
+    else if(t==='Flow with checkpoints'){ s+='<path d="M8 40 C40 20 80 60 112 40" stroke="'+c+'" stroke-width="6" fill="none" opacity=".7"/>'; for(i=0;i<4;i++) s+='<circle cx="'+(20+i*27)+'" cy="40" r="9" fill="none" stroke="#fff" stroke-width="2"/>'; }
+    else if(t==='Sorted columns'){ for(i=0;i<6;i++) s+='<rect x="'+(12+i*17)+'" y="'+(30+(i%3)*6)+'" width="9" height="'+(40-(i%3)*6)+'" fill="'+['#0194EC','#00B4BE','#B068FA','#FA686B','#FFBE28','#5AD6A0'][i]+'"/>'; }
+    else if(t==='Page assembles'||t==='Make something'){ s+='<rect x="34" y="14" width="52" height="58" rx="4" fill="#fff" opacity=".9"/><rect x="34" y="14" width="52" height="14" rx="4" fill="'+c+'"/><rect x="40" y="34" width="34" height="4" fill="#B9C2E6"/><rect x="40" y="44" width="40" height="18" fill="'+c+'" opacity=".5"/>'; }
+    else { for(i=0;i<60;i++) s+='<circle cx="'+(10+((i*41)%100))+'" cy="'+(10+((i*29)%60))+'" r="1.6" fill="#fff" opacity=".6"/>'; s+='<text x="60" y="44" text-anchor="middle" font-family="Segoe UI" font-weight="700" font-size="16" fill="'+c+'">123</text>'; }
+    return s+'</svg>'; }
+  function opts(list,cur){ return list.map(function(v){ return '<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'; }).join(''); }
+  $('f_title').value=d.title||''; $('f_product').value=d.product||''; $('f_h1').value=d.headline1||''; $('f_h2').value=d.headline2||''; $('f_lede').value=d.lede||'';
+  $('f_desc').value=d.description||''; $('f_def').value=d.defaults||''; $('f_seller').value=d.sellerName||'Story Hub demo'; $('f_src').value=d.sources||'';
+  $('f_look').innerHTML=opts(d.looks||[],d.defaultLook||'Signature'); $('h_item').value=d.itemId==null?'':d.itemId; $('h_open').value=d.openingNarration||'';
+  if(d.notes){ $('notes').hidden=false; $('notes').textContent=d.notes; }
+  if(d.brief) $('found').textContent=d.brief;
+  var SC=d.scenes||[];
+  $('scenes').innerHTML=SC.map(function(x,i){ var c=TC[x.type]||'#8C9AFF'; return '<div class="scn" data-i="'+i+'"><div><div class="thumb" style="background:linear-gradient(160deg,#141A31,#0B0F1E)">'+glyph(x.type,c)+'<span class="num">'+(i+1)+'</span><span class="ty" style="color:'+c+'">'+esc(x.type)+'</span></div>'+
+    '<div class="flags"><label><input type="checkbox" name="s'+i+'_in" checked> In the story</label></div></div><div>'+
+    (x.why?'<div class="why">'+esc(x.why)+'</div>':'')+(x.warn?'<div class="warn">'+esc(x.warn)+'</div>':'')+
+    '<div class="row3"><div class="fld"><label>Kicker</label><input type="text" name="s'+i+'_kicker" value="'+esc(x.kicker)+'"></div><div class="fld"><label>Scene type</label><select name="s'+i+'_type">'+opts(d.sceneTypes||[],x.type)+'</select></div><div class="fld"><label>Product screen</label><select name="s'+i+'_screen">'+opts(d.screens||['None'],x.screen||'None')+'</select></div></div>'+
+    '<div class="fld"><label>Heading</label><input type="text" name="s'+i+'_heading" value="'+esc(x.heading)+'"></div>'+
+    '<div class="fld"><label>Words</label><textarea name="s'+i+'_body">'+esc(x.body)+'</textarea></div>'+
+    '<div class="row2"><div class="fld"><label>Stat (value)</label><input type="text" name="s'+i+'_sv" value="'+esc(x.stat1Value)+'"></div><div class="fld"><label>Stat (label)</label><input type="text" name="s'+i+'_sl" value="'+esc(x.stat1Label)+'"></div></div>'+
+    '<div class="fld"><label>Source</label><input type="text" name="s'+i+'_source" value="'+esc(x.source)+'"></div>'+
+    '<details><summary>Visual data and narration</summary><div class="fld"><label>Visual data (see scene types)</label><textarea name="s'+i+'_visual">'+esc(x.visual)+'</textarea></div><div class="fld"><label>Narration</label><textarea name="s'+i+'_narr">'+esc(x.narration)+'</textarea></div></details>'+
+    '<div class="flags"><label><input type="checkbox" name="s'+i+'_se"'+(x.sellerEditable?' checked':'')+'> Seller editable</label><label><input type="checkbox" name="s'+i+'_op"'+(x.optional?' checked':'')+'> Optional</label></div></div></div>'; }).join('');
+  function v(n){ var e=document.querySelector('[name="'+n+'"]'); return !e?'':(e.type==='checkbox'?e.checked:e.value); }
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40); }
+  function update(){
+    $('h_prod').textContent=$('f_product').value; $('h_t').innerHTML=esc($('f_h1').value.replace(/\{\{\s*short\s*\}\}'s/g,'your').replace(/\{\{\s*short\s*\}\}/g,'Contoso'))+'<span>'+esc($('f_h2').value)+'</span>';
+    $('h_lede').textContent=$('f_lede').value.replace(/\{\{[^}]+\}\}/g,'\u2026');
+    var out=[], n=0;
+    SC.forEach(function(x,i){ var box=document.querySelector('.scn[data-i="'+i+'"]'), inn=v('s'+i+'_in'); if(box) box.classList.toggle('out',!inn); if(!inn) return; n+=10;
+      out.push({SceneKey:x.key,SceneOrder:n,SceneType:v('s'+i+'_type'),Kicker:v('s'+i+'_kicker'),Heading:v('s'+i+'_heading'),Body:v('s'+i+'_body'),Narration:v('s'+i+'_narr'),Stat1Value:v('s'+i+'_sv'),Stat1Label:v('s'+i+'_sl'),Source:v('s'+i+'_source'),Visual:v('s'+i+'_visual'),Screen:v('s'+i+'_screen'),SellerEditable:v('s'+i+'_se'),Optional:v('s'+i+'_op')}); });
+    $('strip').innerHTML=out.map(function(o){ return '<i style="--c:'+(TC[o.SceneType]||'#8C9AFF')+'" title="'+esc(o.Kicker)+'"></i>'; }).join('');
+    $('h_scenes').value=JSON.stringify(out); $('h_slug').value=d.slug||slug($('f_title').value);
+    var se=out.filter(function(o){return o.SellerEditable;}).length;
+    $('sentence').textContent=($('h_item').value?'Update':'Save')+' "'+$('f_title').value+'" as a draft storyline with '+out.length+' scenes ('+se+' open to sellers), then open the preview.';
+  }
+  $('app').addEventListener('input',update); $('app').addEventListener('change',update); update();
+})();
+</script>
+</body>
+</html>

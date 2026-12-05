@@ -1,0 +1,160 @@
+{
+ "name": "Storylines",
+ "url": "Storylines",
+ "titleLabel": "Storyline",
+ "description": "Official stories from marketing. One row per storyline; its scenes live in Scenes.",
+ "columns": [
+  {
+   "internalName": "Slug",
+   "displayName": "Slug",
+   "type": "Text"
+  },
+  {
+   "internalName": "Status",
+   "displayName": "Status",
+   "type": "Choice",
+   "choices": [
+    "Official",
+    "Draft",
+    "Retired"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Draft"
+   }
+  },
+  {
+   "internalName": "Version",
+   "displayName": "Version",
+   "type": "Text"
+  },
+  {
+   "internalName": "Owner",
+   "displayName": "Owner",
+   "type": "Text"
+  },
+  {
+   "internalName": "Product",
+   "displayName": "Product",
+   "type": "Text"
+  },
+  {
+   "internalName": "ProductIcon",
+   "displayName": "Product icon",
+   "type": "Choice",
+   "choices": [
+    "Story Hub",
+    "None"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "None"
+   }
+  },
+  {
+   "internalName": "SellerName",
+   "displayName": "Seller name",
+   "type": "Text"
+  },
+  {
+   "internalName": "Description",
+   "displayName": "Description",
+   "type": "Note"
+  },
+  {
+   "internalName": "HeadlineLine1",
+   "displayName": "Headline line 1",
+   "type": "Text"
+  },
+  {
+   "internalName": "HeadlineLine2",
+   "displayName": "Headline line 2",
+   "type": "Text"
+  },
+  {
+   "internalName": "Lede",
+   "displayName": "Lede",
+   "type": "Note"
+  },
+  {
+   "internalName": "OpeningNarration",
+   "displayName": "Opening narration",
+   "type": "Note"
+  },
+  {
+   "internalName": "GenericName",
+   "displayName": "Generic name",
+   "type": "Text"
+  },
+  {
+   "internalName": "DefaultLook",
+   "displayName": "Default look",
+   "type": "Text"
+  },
+  {
+   "internalName": "Defaults",
+   "displayName": "Token defaults",
+   "type": "Note"
+  },
+  {
+   "internalName": "Summary",
+   "displayName": "Summary",
+   "type": "Note"
+  },
+  {
+   "internalName": "Sources",
+   "displayName": "Sources",
+   "type": "Note"
+  },
+  {
+   "internalName": "Disclaimer",
+   "displayName": "Disclaimer",
+   "type": "Note"
+  },
+  {
+   "internalName": "Notes",
+   "displayName": "Notes",
+   "type": "Note"
+  },
+  {
+   "internalName": "PublicUrl",
+   "displayName": "Public link",
+   "type": "Text"
+  },
+  {
+   "internalName": "IntroVideoTitle",
+   "displayName": "Intro video title",
+   "type": "Text"
+  },
+  {
+   "internalName": "IntroVideoUrl",
+   "displayName": "Intro video link",
+   "type": "Text"
+  },
+  {
+   "internalName": "Color",
+   "displayName": "Storyline color",
+   "type": "Text"
+  },
+  {
+   "internalName": "World",
+   "displayName": "World",
+   "type": "Choice",
+   "choices": [
+    "City",
+    "Network"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "City"
+   }
+  },
+  {
+   "internalName": "WorldSettings",
+   "displayName": "World settings",
+   "type": "Note"
+  },
+  {
+   "internalName": "HeroImages",
+   "displayName": "Hero images",
+   "type": "Note"
+  }
+ ]
+}

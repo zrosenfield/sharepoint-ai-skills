@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+build/test/
+build/out*/
+build/live_*.json
+build/snap*.json
+build/plan_*.json
+build/args_*.json
+build/hub_*.json
+install.json
+snapshot.json
+discover.json
+build/state/
+build/output/
+build/packages/

@@ -1,0 +1,329 @@
+{
+ "name": "Looks",
+ "url": "Looks",
+ "titleLabel": "Look",
+ "description": "Every look in the story player: full looks (settings and styles), variations of a look (colours, font, city style), and the shared styles they build on.",
+ "columns": [
+  {
+   "internalName": "Key",
+   "displayName": "Key",
+   "type": "Text"
+  },
+  {
+   "internalName": "BaseLook",
+   "displayName": "Base look",
+   "type": "Choice",
+   "choices": [
+    "Signature",
+    "Aurora",
+    "Atmospheric Precision",
+    "Exuberant Expression",
+    "Interactive Systems",
+    "Typographic Impact",
+    "Controlled Disruption",
+    "Geometric Wit"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Signature"
+   }
+  },
+  {
+   "internalName": "Background",
+   "displayName": "Variation background",
+   "type": "Text"
+  },
+  {
+   "internalName": "Accent1",
+   "displayName": "Variation accent 1",
+   "type": "Text"
+  },
+  {
+   "internalName": "Accent2",
+   "displayName": "Variation accent 2",
+   "type": "Text"
+  },
+  {
+   "internalName": "Accent3",
+   "displayName": "Variation accent 3",
+   "type": "Text"
+  },
+  {
+   "internalName": "Accent4",
+   "displayName": "Variation accent 4",
+   "type": "Text"
+  },
+  {
+   "internalName": "HeadingFont",
+   "displayName": "Heading font",
+   "type": "Choice",
+   "choices": [
+    "Default",
+    "Serif",
+    "Condensed",
+    "Rounded",
+    "Mono"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Default"
+   }
+  },
+  {
+   "internalName": "Notes",
+   "displayName": "Notes",
+   "type": "Note"
+  },
+  {
+   "internalName": "LookType",
+   "displayName": "Look type",
+   "type": "Choice",
+   "choices": [
+    "Variation",
+    "Full look",
+    "Shared styles"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Variation"
+   }
+  },
+  {
+   "internalName": "MenuNote",
+   "displayName": "Menu note",
+   "type": "Text"
+  },
+  {
+   "internalName": "Scheme",
+   "displayName": "Scheme",
+   "type": "Choice",
+   "choices": [
+    "Dark",
+    "Light"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Dark"
+   }
+  },
+  {
+   "internalName": "SharedStyles",
+   "displayName": "Shared styles",
+   "type": "Choice",
+   "choices": [
+    "Presentation",
+    "Signature"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Presentation"
+   }
+  },
+  {
+   "internalName": "Swatch",
+   "displayName": "Colors",
+   "type": "Text"
+  },
+  {
+   "internalName": "CityStyle",
+   "displayName": "City style",
+   "type": "Choice",
+   "choices": [
+    "Auto",
+    "Night city",
+    "Architect's model",
+    "Poster"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Auto"
+   }
+  },
+  {
+   "internalName": "BuildingColor",
+   "displayName": "Building color",
+   "type": "Text"
+  },
+  {
+   "internalName": "ThemeSettings",
+   "displayName": "Theme settings",
+   "type": "Note"
+  },
+  {
+   "internalName": "Styles",
+   "displayName": "Styles",
+   "type": "Note"
+  },
+  {
+   "internalName": "SortOrder",
+   "displayName": "Sort order",
+   "type": "Number"
+  },
+  {
+   "internalName": "HideFromMenu",
+   "displayName": "Hide from menu",
+   "type": "Boolean"
+  }
+ ],
+ "view": {
+  "viewFields": [
+   "LinkTitle",
+   "Swatch",
+   "MenuNote",
+   "Scheme",
+   "CityStyle",
+   "SharedStyles",
+   "BaseLook",
+   "Background",
+   "Accent1",
+   "Accent2",
+   "HeadingFont",
+   "SortOrder",
+   "HideFromMenu",
+   "Key"
+  ],
+  "query": "<GroupBy Collapse=\"FALSE\"><FieldRef Name=\"LookType\" /></GroupBy><OrderBy><FieldRef Name=\"SortOrder\" Ascending=\"TRUE\" /></OrderBy>",
+  "rowLimit": 100
+ },
+ "formatters": {
+  "Swatch": {
+   "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+   "elmType": "div",
+   "style": {
+    "display": "=if(@currentField == '', 'none', 'flex')",
+    "align-items": "center"
+   },
+   "attributes": {
+    "title": "@currentField"
+   },
+   "children": [
+    {
+     "elmType": "span",
+     "style": {
+      "display": "inline-block",
+      "width": "16px",
+      "height": "16px",
+      "border-radius": "4px",
+      "margin-right": "4px",
+      "vertical-align": "middle",
+      "border": "1px solid rgba(0,0,0,.2)",
+      "background-color": "=substring(@currentField, 0, 7)"
+     }
+    },
+    {
+     "elmType": "span",
+     "style": {
+      "display": "inline-block",
+      "width": "16px",
+      "height": "16px",
+      "border-radius": "4px",
+      "margin-right": "4px",
+      "vertical-align": "middle",
+      "border": "1px solid rgba(0,0,0,.2)",
+      "background-color": "=substring(@currentField, 9, 16)"
+     }
+    },
+    {
+     "elmType": "span",
+     "style": {
+      "display": "inline-block",
+      "width": "16px",
+      "height": "16px",
+      "border-radius": "4px",
+      "margin-right": "4px",
+      "vertical-align": "middle",
+      "border": "1px solid rgba(0,0,0,.2)",
+      "background-color": "=substring(@currentField, 18, 25)"
+     }
+    }
+   ]
+  },
+  "Background": {
+   "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+   "elmType": "div",
+   "style": {
+    "display": "=if(@currentField == '', 'none', 'flex')",
+    "align-items": "center"
+   },
+   "children": [
+    {
+     "elmType": "span",
+     "style": {
+      "display": "inline-block",
+      "width": "16px",
+      "height": "16px",
+      "border-radius": "4px",
+      "margin-right": "4px",
+      "vertical-align": "middle",
+      "border": "1px solid rgba(0,0,0,.2)",
+      "background-color": "@currentField"
+     }
+    },
+    {
+     "elmType": "span",
+     "txtContent": "@currentField",
+     "style": {
+      "font-family": "Consolas, monospace",
+      "font-size": "12px"
+     }
+    }
+   ]
+  },
+  "Accent1": {
+   "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+   "elmType": "div",
+   "style": {
+    "display": "=if(@currentField == '', 'none', 'flex')",
+    "align-items": "center"
+   },
+   "children": [
+    {
+     "elmType": "span",
+     "style": {
+      "display": "inline-block",
+      "width": "16px",
+      "height": "16px",
+      "border-radius": "4px",
+      "margin-right": "4px",
+      "vertical-align": "middle",
+      "border": "1px solid rgba(0,0,0,.2)",
+      "background-color": "@currentField"
+     }
+    },
+    {
+     "elmType": "span",
+     "txtContent": "@currentField",
+     "style": {
+      "font-family": "Consolas, monospace",
+      "font-size": "12px"
+     }
+    }
+   ]
+  },
+  "Accent2": {
+   "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+   "elmType": "div",
+   "style": {
+    "display": "=if(@currentField == '', 'none', 'flex')",
+    "align-items": "center"
+   },
+   "children": [
+    {
+     "elmType": "span",
+     "style": {
+      "display": "inline-block",
+      "width": "16px",
+      "height": "16px",
+      "border-radius": "4px",
+      "margin-right": "4px",
+      "vertical-align": "middle",
+      "border": "1px solid rgba(0,0,0,.2)",
+      "background-color": "@currentField"
+     }
+    },
+    {
+     "elmType": "span",
+     "txtContent": "@currentField",
+     "style": {
+      "font-family": "Consolas, monospace",
+      "font-size": "12px"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalize a story</title>
+<style>
+:root{--ink:#14162B;--sub:#5D6080;--line:#E4E6F0;--soft:#F6F7FB;--acc:#5B4BDB;--acc2:#0078D4;--good:#0F7B5F}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.top .found{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.top .found b{color:var(--ink)}
+/* ---------- stage: the opening scene, drawn in the chosen style ---------- */
+.stg{--b:#0B6A3B;--a:#8DD3A8;position:relative;overflow:hidden;border-radius:1.3em;aspect-ratio:16/9;padding:2.2em 2.4em;display:flex;flex-direction:column;justify-content:center;font-size:15px;isolation:isolate;}
+.stg:before,.stg:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.stg .lg{display:inline-flex;align-items:center;align-self:flex-start;gap:.6em;padding:.35em .9em .35em .4em;border-radius:999px;font-size:.78em;font-weight:600;margin-bottom:1.1em;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.28)}
+.stg .lg svg,.lg img{height:2em;width:auto;display:block}
+.stg .sk{font-size:.72em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-bottom:.5em}
+.stg h3{margin:0;font-size:2.55em;line-height:1.02;font-weight:700;letter-spacing:-.02em;max-width:13em}
+.stg h3 span{display:block}
+.stg .hk{margin:.9em 0 0;font-size:.95em;max-width:28em;opacity:.85;line-height:1.4}
+/* Signature */
+.stg[data-s="Signature"]{color:#fff;background:radial-gradient(60% 70% at 82% 18%,color-mix(in srgb,var(--b) 70%,#1E2A66) 0,transparent 70%),radial-gradient(45% 55% at 8% 95%,rgba(170,89,248,.55),transparent 70%),radial-gradient(30% 40% at 55% 105%,color-mix(in srgb,var(--a) 60%,transparent),transparent 70%),#0B0F1E;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+.stg[data-s="Signature"]:before{inset:0;background-image:radial-gradient(rgba(190,205,255,.85) 1px,transparent 1.6px);background-size:1.6em 1.6em;-webkit-mask:radial-gradient(45% 60% at 72% 50%,#000,transparent 75%);mask:radial-gradient(45% 60% at 72% 50%,#000,transparent 75%)}
+.stg[data-s="Signature"] .gr{background:linear-gradient(90deg,#35B6FF,#B880FF 55%,#FF7A80);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Aurora */
+.stg[data-s="Aurora"]{color:#091F2C;background:radial-gradient(55% 70% at 0% 0%,#F7DCD3 0,transparent 70%),radial-gradient(60% 80% at 100% 15%,#BFE3F6 0,transparent 70%),radial-gradient(50% 60% at 55% 110%,#E9D6F3 0,transparent 70%),#F6F7F9;font-family:"Segoe Sans Display","Segoe UI Variable Display","Segoe UI",sans-serif}
+.stg[data-s="Aurora"] h3{font-weight:600}
+.stg[data-s="Aurora"] .gr{background:linear-gradient(90deg,#C03BC4,#8661C5 45%,#0078D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stg[data-s="Aurora"] .lg{background:rgba(255,255,255,.75);border-color:#fff;box-shadow:0 .4em 1.2em rgba(9,31,44,.08)}
+/* Atmospheric Precision */
+.stg[data-s="Atmospheric Precision"]{color:#111827;background:radial-gradient(70% 80% at 90% -10%,#fff 0,transparent 62%),radial-gradient(50% 60% at -5% 25%,rgba(139,131,219,.16),transparent 70%),#EAF3FC;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+.stg[data-s="Atmospheric Precision"]:before{width:9em;height:6em;right:3em;top:2.6em;border-radius:.9em;background:#fff;box-shadow:0 2em 3.5em -1.8em rgba(23,37,84,.35);transform:rotate(-6deg)}
+.stg[data-s="Atmospheric Precision"]:after{width:7em;height:4.6em;right:6.5em;top:7.8em;border-radius:.9em;background:rgba(255,255,255,.85);box-shadow:0 1.6em 3em -1.6em rgba(23,37,84,.3);transform:rotate(5deg)}
+.stg[data-s="Atmospheric Precision"] h3{font-weight:600}
+.stg[data-s="Atmospheric Precision"] .gr{color:#3F3A8C}
+/* Signature */
+/* Exuberant Expression */
+.stg[data-s="Exuberant Expression"]{color:#211634;background:linear-gradient(90deg,#FF3864 62%,#FFD23F 62%);font-family:"Segoe UI Black","Segoe UI Variable Display","Segoe UI",sans-serif}
+.stg[data-s="Exuberant Expression"]:after{right:6%;top:50%;width:8em;height:8em;margin-top:-4em;border-radius:50%;background:#6246EA;box-shadow:inset 0 0 0 .3em #211634}
+.stg[data-s="Exuberant Expression"] h3{text-transform:uppercase;font-weight:900;letter-spacing:-.01em;max-width:52%}
+.stg[data-s="Exuberant Expression"] .gr{color:#fff}
+.stg[data-s="Exuberant Expression"] .lg{background:#fff;border:.15em solid #211634}
+/* Interactive Systems */
+.stg[data-s="Interactive Systems"]{color:#F6F7F9;background:#0F1015;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+.stg[data-s="Interactive Systems"]:before{right:0;top:0;bottom:0;width:55%;background-image:radial-gradient(rgba(139,147,165,.8) 1px,transparent 1.5px);background-size:.9em .9em}
+.stg[data-s="Interactive Systems"]:after{right:14%;top:50%;width:5em;height:5em;margin-top:-2.5em;border-radius:50%;border:1px solid #FF513D;box-shadow:0 0 0 1.2em rgba(255,81,61,.08)}
+.stg[data-s="Interactive Systems"] .sk{font-family:"Cascadia Code",Consolas,monospace;color:#6EE7B7;opacity:1}
+.stg[data-s="Interactive Systems"] .gr{color:#6EE7B7}
+/* Typographic Impact */
+.stg[data-s="Typographic Impact"]{color:#111;background:#FAF7F0;font-family:"Arial Black","Segoe UI Black","Segoe UI",sans-serif}
+.stg[data-s="Typographic Impact"]:before{left:0;right:0;top:0;height:22%;background:#FFD600}
+.stg[data-s="Typographic Impact"]:after{left:2.4em;right:2.4em;bottom:1.6em;height:.45em;background:#111}
+.stg[data-s="Typographic Impact"] h3{text-transform:uppercase;font-weight:900;font-size:2.9em;letter-spacing:-.03em}
+.stg[data-s="Typographic Impact"] .gr{color:#EB3F35}
+/* Controlled Disruption */
+.stg[data-s="Controlled Disruption"]{color:#292524;background:#E7E0D2;font-family:"Segoe UI",sans-serif}
+.stg[data-s="Controlled Disruption"]:before{right:-3em;bottom:-1.5em;width:11em;height:6.5em;background:#496A94;transform:rotate(6deg)}
+.stg[data-s="Controlled Disruption"]:after{right:5em;bottom:4.6em;width:5em;height:1em;background:#8D9469;transform:rotate(-12deg)}
+.stg[data-s="Controlled Disruption"] h3{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;transform:rotate(-2deg);transform-origin:left}
+.stg[data-s="Controlled Disruption"] .gr{color:#E14D38}
+.stg[data-s="Controlled Disruption"] .sk{font-family:Consolas,monospace;color:#E14D38;opacity:1}
+/* Geometric Wit */
+.stg[data-s="Geometric Wit"]{color:#172554;background:linear-gradient(90deg,#FFF8E9 64%,#172554 64%);font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+.stg[data-s="Geometric Wit"]:before{right:7%;top:50%;width:7.5em;height:7.5em;margin-top:-3.75em;border-radius:50%;background:linear-gradient(90deg,#F9CB40 50%,#F43F5E 50%)}
+.stg[data-s="Geometric Wit"]:after{left:2.4em;bottom:1.8em;width:1.4em;height:1.4em;background:#0D9488;box-shadow:2.2em 0 0 #F9CB40,4.4em 0 0 #F43F5E;border-radius:.2em}
+.stg[data-s="Geometric Wit"] h3{max-width:9.5em}
+.stg[data-s="Geometric Wit"] .gr{color:#0D9488}
+/* ---------- form ---------- */
+section{margin-top:22px}
+.q{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.q .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:600}
+.q h2{margin:0;font-size:15px;font-weight:650}
+.q .hint{color:var(--sub);font-size:12.5px}
+.styles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st input,.chip input{position:absolute;opacity:0;pointer-events:none}
+.st label{display:block;cursor:pointer;border-radius:12px;padding:5px;border:1.5px solid var(--line);background:#fff;transition:.15s}
+.st label:hover{border-color:#C9C3E8;transform:translateY(-1px)}
+.st .stg{font-size:4.6px;border-radius:7px;padding:1.6em 1.8em;pointer-events:none}
+.st .stg .hk,.st .stg .sk{display:none}.st .stg .lg{font-size:1.15em}
+.st .nm{display:block;font-weight:650;font-size:12.5px;margin:6px 3px 0}
+.st .nt{display:block;color:var(--sub);font-size:11px;margin:1px 3px 3px;line-height:1.3}
+.st input:checked+label{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,75,219,.16)}
+.st input:checked+label .nm{color:var(--acc)}
+.st input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip label{display:inline-block;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;color:var(--sub);background:#fff}
+.chip input:checked+label{border-color:var(--acc);color:var(--acc);background:#F3F0FF}
+.chip input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.row2{grid-template-columns:1fr}}
+.grp{font-size:12px;font-weight:600;color:var(--sub);margin:0 0 6px}
+.fld{margin-bottom:12px}
+.fld label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.src{font-weight:500;font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.src.internal{background:#E5F6EF;color:var(--good)}
+.src.public{background:#E8F1FB;color:#0B5CAD}
+.src.none{background:#FDF2E3;color:#8A5300}
+input[type=text],textarea{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:58px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,75,219,.12)}
+.brand{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px solid var(--line);border-radius:12px}
+.brand .lgo{padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--ink)}
+.brand .lgo svg,.lgo img{height:36px;width:auto;display:block}
+.sw{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.sw input{width:36px;height:30px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.sources{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sources li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:7px 10px;border-radius:10px;background:var(--soft)}
+.sources li a{color:#0B5CAD;text-decoration:none}
+.notes{margin-top:8px;font-size:12.5px;color:#8A5300;background:#FDF8EF;border:1px solid #F3E3C4;border-radius:10px;padding:8px 10px}
+.build{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.build .txt{flex:1;min-width:240px}
+button,input[type=submit]{font:600 14px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:linear-gradient(90deg,#5B4BDB,#0078D4);box-shadow:0 6px 18px -6px rgba(91,75,219,.6);transition:transform .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+button:hover,input[type=submit]:hover{transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(91,75,219,.7)}
+button:focus-visible,input[type=submit]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body>button,body>input[type=submit],form>button,form>input[type=submit],.wrap+button,.wrap~button{display:block;margin:14px auto 22px}
+.build .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#B9B4D6}
+.build .sent{margin-top:4px;font-size:14.5px}
+.scn{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.scn.on{border-color:#C9C3E8;background:#FBFAFF}.scn.off{opacity:.55}
+.scn .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.scn .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.scn .ty{font-size:11px;color:var(--sub);background:var(--soft);padding:2px 8px;border-radius:999px}.scn .md{margin-left:auto;display:flex;gap:6px}
+.scn .md label{font-size:12px;font-weight:600;padding:5px 11px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;color:var(--sub)}
+.scn .md input{position:absolute;opacity:0;pointer-events:none}.scn .md input:checked+label{border-color:var(--acc);color:var(--acc);background:#F3F0FF}
+.scn .off-t{margin:8px 0 0;font-size:13px;color:var(--sub)}.scn .off-t b{color:var(--ink);font-weight:600}
+.scn .ed{display:none;margin-top:10px}.scn.on .ed{display:block}.scn.on .off-t{display:none}
+.why{font-size:11.5px;color:var(--good);margin-top:4px}
+</style>
+</head>
+<body>
+<!-- Copilot fills this block from its research. Nothing else in the file changes. -->
+<script type="application/json" id="form-data">
+{
+ "itemId": null,
+ "customer": "Woodgrove Bank",
+ "shortName": "Woodgrove",
+ "website": "",
+ "headquarters": "",
+ "size": "",
+ "industry": "Financial services",
+ "department": "Legal",
+ "priority": "",
+ "pain": "",
+ "goal": "",
+ "hookLine": "",
+ "closeLine": "",
+ "brandColor": "#0B6A3B",
+ "accentColor": "#8DD3A8",
+ "logo": "",
+ "look": "Signature",
+ "storyline": "content-to-work",
+ "headline": [
+  "Put {{short}}'s content",
+  "to work."
+ ],
+ "storylines": [
+  {
+   "slug": "content-to-work",
+   "title": "Put your content to work",
+   "note": "Official · v1"
+  }
+ ],
+ "looks": [
+  {
+   "name": "Signature",
+   "base": "Signature",
+   "note": "Dark and glowing; files morph in space"
+  }
+ ],
+ "industries": [
+  "Financial services",
+  "Life sciences",
+  "Retail",
+  "Manufacturing",
+  "Healthcare"
+ ],
+ "departments": [
+  "Legal",
+  "Finance",
+  "Sales",
+  "Procurement",
+  "HR"
+ ],
+ "scenes": [
+  {
+   "key": "tension",
+   "kicker": "The problem",
+   "type": "Messy pile",
+   "optional": false,
+   "heading": "Content grows at AI speed. Governance can't keep up.",
+   "body": "{{pain}} ...",
+   "mode": "official",
+   "newHeading": "",
+   "newBody": "",
+   "why": ""
+  }
+ ],
+ "fieldSources": {},
+ "sources": [],
+ "notes": ""
+}
+</script>
+
+<div class="wrap" id="app">
+  <div class="top"><span>Personalize a story</span><span class="found" id="found"></span></div>
+  <div class="stg" id="stage" data-s="Signature" aria-label="Preview of the opening scene">
+    <span class="lg" id="s_logo"></span>
+    <div class="sk" id="s_kick"></div>
+    <h3><span id="s_t1"></span><span class="gr" id="s_t2"></span></h3>
+    <p class="hk" id="s_hook"></p>
+  </div>
+
+  <section>
+    <div class="q"><div class="n">1</div><h2>Storyline and look</h2><span class="hint">Marketing's official story; the look changes colors and type, never the story</span></div>
+    <div class="grp">Storyline</div><div class="chips" id="sls" style="margin-bottom:12px"></div>
+    <div class="grp">Look</div>
+    <div class="styles" id="styles"></div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">2</div><h2>Who is it for?</h2><span class="hint">Picks the industry and department examples the story uses</span></div>
+    <div class="grp">Industry</div>
+    <div class="chips" id="ind"></div>
+    <div class="grp" style="margin-top:12px">Department</div>
+    <div class="chips" id="dep"></div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">3</div><h2>What Copilot found</h2><span class="hint">These lines go into the story word for word. Edit anything.</span></div>
+    <div class="fld"><label for="f_priority">Their priority <span class="src" id="sp_priority"></span></label><textarea name="priority" id="f_priority"></textarea></div>
+    <div class="fld"><label for="f_pain">Where it hurts <span class="src" id="sp_pain"></span></label><textarea name="pain" id="f_pain"></textarea></div>
+    <div class="fld"><label for="f_goal">What good looks like <span class="src" id="sp_goal"></span></label><textarea name="goal" id="f_goal"></textarea></div>
+    <div class="row2">
+      <div class="fld"><label for="f_hook">Opening line</label><textarea name="hook_line" id="f_hook" style="min-height:40px"></textarea></div>
+      <div class="fld"><label for="f_close">Closing line</label><textarea name="close_line" id="f_close" style="min-height:40px"></textarea></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">4</div><h2>Company and brand</h2></div>
+    <div class="row2">
+      <div>
+        <div class="fld"><label for="f_customer">Customer</label><input type="text" name="customer" id="f_customer"></div>
+        <div class="fld"><label for="f_short">Short name</label><input type="text" name="short_name" id="f_short"></div>
+        <div class="fld"><label for="f_web">Website</label><input type="text" name="website" id="f_web"></div>
+      </div>
+      <div>
+        <div class="fld"><label for="f_hq">Headquarters <span class="src" id="sp_headquarters"></span></label><input type="text" name="headquarters" id="f_hq"></div>
+        <div class="fld"><label for="f_size">Size <span class="src" id="sp_size"></span></label><input type="text" name="company_size" id="f_size"></div>
+        <div class="brand"><span class="lgo" id="b_logo"></span>
+          <label class="sw">Brand <input type="color" name="brand_color" id="f_b"></label>
+          <label class="sw">Accent <input type="color" name="accent_color" id="f_a"></label></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">5</div><h2>Make it theirs</h2><span class="hint">Official scenes follow the live story where available. Shared links get updates after the hub is rebuilt and republished.</span></div>
+    <div id="scenes"></div>
+  </section>
+
+  <section>
+    <div class="q"><div class="n">6</div><h2>Sources</h2><span class="hint">Saved with the customer so anyone can check the research</span></div>
+    <ul class="sources" id="srcs"></ul>
+    <div class="notes" id="notes" hidden></div>
+  </section>
+
+  <div class="build"><div class="txt" aria-live="polite"><div class="lbl">Copilot will</div><div class="sent" id="sentence"></div></div><button type="submit" id="go">Save and get the link</button></div>
+
+  <input type="hidden" name="item_id" id="h_item">
+  <input type="hidden" name="slug" id="h_slug">
+  <input type="hidden" name="logo" id="h_logo">
+  <input type="hidden" name="sources" id="h_sources">
+  <input type="hidden" name="research_notes" id="h_notes">
+  <input type="hidden" name="customer_request" id="h_req">
+  <input type="hidden" name="changes" id="h_changes">
+</div>
+
+<script>
+(function(){
+  var d; try{ d = JSON.parse(document.getElementById('form-data').textContent); }catch(e){ return; }
+  var STY = (d.looks||[]).map(function(l){ return [l.name, l.note||'', l.base||l.name]; });
+  var IND = d.industries||[];
+  var DEP = d.departments||[];
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function svg(s){ return window.SB_LOGO_HTML(s); }
+  function hex(s,f){ return /^#[0-9a-f]{6}$/i.test(s||'') ? s : f; }
+  var logo = svg(d.logo);
+  function hl(i,name){ return String((d.headline||[])[i]||'').replace(/\{\{\s*short\s*\}\}/g, name||'your').replace(/s's\b/g,"s'"); }
+  function stageHTML(name){ return '<span class="lg">'+(logo||'')+'</span><div class="sk"></div><h3><span>'+esc(hl(0,name))+'</span><span class="gr">'+esc(hl(1,name))+'</span></h3><p class="hk"></p>'; }
+  function possess(n){ n = n||'your'; return /s$/i.test(n) ? n+"'" : n+"'s"; }
+  // style tiles: each one is a tiny copy of the opening scene in that style
+  $('styles').innerHTML = STY.map(function(s,i){
+    return '<div class="st"><input type="radio" name="story_style" id="s'+i+'" value="'+esc(s[0])+'"><label for="s'+i+'">'+
+      '<div class="stg" data-s="'+esc(s[2])+'" aria-hidden="true">'+stageHTML(d.shortName)+'</div>'+
+      '<span class="nm">'+esc(s[0])+'</span><span class="nt">'+esc(s[1])+'</span></label></div>';
+  }).join('');
+  function chips(id,name,list,cur){ $(id).innerHTML = list.map(function(v,i){ return '<span class="chip"><input type="radio" name="'+name+'" id="'+name+i+'" value="'+esc(v)+'"'+(v===cur?' checked':'')+'><label for="'+name+i+'">'+esc(v)+'</label></span>'; }).join(''); }
+  chips('ind','industry',IND,d.industry); chips('dep','department',DEP,d.department);
+  var st = document.querySelector('input[name=story_style][value="'+(d.look||d.style||'Signature')+'"]') || $('s0'); if (st) st.checked = true;
+  $('sls').innerHTML = (d.storylines||[]).map(function(x,i){ return '<span class="chip"><input type="radio" name="storyline" id="sl'+i+'" value="'+esc(x.slug)+'"'+(x.slug===d.storyline||(!d.storyline&&!i)?' checked':'')+'><label for="sl'+i+'">'+esc(x.title)+(x.note?' <small style="font-weight:500;opacity:.7">'+esc(x.note)+'</small>':'')+'</label></span>'; }).join('');
+  var SC = d.scenes||[];
+  $('scenes').innerHTML = SC.length ? SC.map(function(x,i){ var m=x.mode||'official'; return '<div class="scn" data-i="'+i+'"><div class="hd"><span class="k">'+esc(x.kicker)+'</span><span class="ty">'+esc(x.type)+'</span><span class="md">'+
+    [['official','Official'],['rewrite','Their version']].concat(x.optional?[['hide','Leave out']]:[]).map(function(o){ return '<input type="radio" name="scene_'+i+'_mode" id="m'+i+o[0]+'" value="'+o[0]+'"'+(m===o[0]?' checked':'')+'><label for="m'+i+o[0]+'">'+o[1]+'</label>'; }).join('')+'</span></div>'+
+    '<p class="off-t"><b>'+esc(x.heading)+'</b> '+esc(x.body)+'</p><div class="ed"><div class="fld"><label>Heading</label><textarea name="scene_'+i+'_heading" style="min-height:40px">'+esc(x.newHeading||x.heading)+'</textarea></div><div class="fld"><label>Words</label><textarea name="scene_'+i+'_body">'+esc(x.newBody||x.body)+'</textarea></div>'+(x.why?'<div class="why">'+esc(x.why)+'</div>':'')+'</div></div>'; }).join('') : '<p class="hint">Marketing has not opened any scenes of this storyline to sellers.</p>';
+  $('f_priority').value = d.priority||''; $('f_pain').value = d.pain||''; $('f_goal').value = d.goal||'';
+  $('f_hook').value = d.hookLine||''; $('f_close').value = d.closeLine||'';
+  $('f_customer').value = d.customer||''; $('f_short').value = d.shortName||''; $('f_web').value = d.website||'';
+  $('f_hq').value = d.headquarters||''; $('f_size').value = d.size||'';
+  $('f_b').value = hex(d.brandColor,'#0B6A3B'); $('f_a').value = hex(d.accentColor,'#8DD3A8');
+  $('b_logo').innerHTML = logo || '<b>'+esc(d.shortName)+'</b>';
+  $('h_item').value = d.itemId==null ? '' : d.itemId; $('h_logo').value = logo ? d.logo : '';
+  var fs = d.fieldSources||{};
+  ['priority','pain','goal','headquarters','size'].forEach(function(k){ var e=$('sp_'+k); if(!e) return; var v=fs[k]||'none'; e.className='src '+v; e.textContent = v==='internal'?'From your org':v==='public'?'Public web':'Not found'; });
+  var srcs = d.sources||[];
+  $('srcs').innerHTML = srcs.map(function(s){ return '<li><span class="src '+(s.kind==='public'?'public':'internal')+'">'+(s.kind==='public'?'Public':'Internal')+'</span>'+
+    (s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+'</a>':'<span>'+esc(s.title)+'</span>')+'</li>'; }).join('') || '<li>No sources recorded</li>';
+  $('h_sources').value = srcs.map(function(s){ return (s.kind==='public'?'public':'internal')+' - '+s.title+(s.url?' - '+s.url:''); }).join('\n');
+  if(d.notes){ $('notes').hidden = false; $('notes').textContent = d.notes; } $('h_notes').value = d.notes||'';
+  var ni = srcs.filter(function(s){return s.kind!=='public';}).length, np = srcs.length-ni;
+  $('found').innerHTML = 'Researched <b>'+ni+'</b> internal and <b>'+np+'</b> public source'+(np===1?'':'s');
+  function val(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); return e?e.value:''; }
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+  function update(){
+    var short = $('f_short').value.trim() || $('f_customer').value.trim(), style = val('story_style');
+    var S = $('stage'); S.setAttribute('data-s', style);
+    S.style.setProperty('--b',$('f_b').value); S.style.setProperty('--a',$('f_a').value);
+    $('s_logo').innerHTML = (logo||'') + '<span>'+esc($('f_customer').value)+'</span>';
+    $('s_kick').textContent = [val('industry'),val('department')].filter(Boolean).join(' \u00b7 ');
+    $('s_t1').textContent = hl(0,short); $('s_t2').textContent = hl(1,short);
+    $('s_hook').textContent = $('f_hook').value;
+    Array.prototype.forEach.call(document.querySelectorAll('.st .stg'),function(t){ t.style.setProperty('--b',$('f_b').value); t.style.setProperty('--a',$('f_a').value); var hs=t.querySelectorAll('h3 span'); hs[0].textContent=hl(0,short); hs[1].textContent=hl(1,short); });
+    $('h_slug').value = slug(short);
+    var ch = [];
+    SC.forEach(function(x,i){ var m = val('scene_'+i+'_mode')||'official', box = document.querySelector('.scn[data-i="'+i+'"]'); if (box) { box.classList.toggle('on', m==='rewrite'); box.classList.toggle('off', m==='hide'); }
+      if (m==='hide') ch.push({scene:x.key, change:'Hide'});
+      if (m==='rewrite') { var h=(document.querySelector('[name="scene_'+i+'_heading"]')||{}).value||'', b=(document.querySelector('[name="scene_'+i+'_body"]')||{}).value||''; var c={scene:x.key, change:'Rewrite'}; if (h.trim()!==String(x.heading).trim()) c.heading=h.trim(); if (b.trim()!==String(x.body).trim()) c.body=b.trim(); if (c.heading||c.body) ch.push(c); } });
+    $('h_changes').value = JSON.stringify(ch);
+    var sl = val('storyline'), sln = ((d.storylines||[]).filter(function(x){return x.slug===sl;})[0]||{}).title||sl;
+    var sent = ($('h_item').value?'Update ':'Save ')+$('f_customer').value+' on "'+sln+'" in the '+style+' look, with '+(ch.length?ch.length+' change'+(ch.length>1?'s':'')+' to the official story':'the official story as is')+'.';
+    $('sentence').textContent = sent; $('h_req').value = sent;
+  }
+  $('app').addEventListener('input', update); $('app').addEventListener('change', update);
+  update();
+})();
+</script>
+</body>
+</html>

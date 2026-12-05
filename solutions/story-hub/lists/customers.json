@@ -1,0 +1,131 @@
+{
+ "name": "Customers",
+ "url": "Customers",
+ "titleLabel": "Customer",
+ "description": "One row per customer story: a few facts, a logo, the storyline and the look.",
+ "columns": [
+  {
+   "internalName": "Slug",
+   "displayName": "Slug",
+   "type": "Text"
+  },
+  {
+   "internalName": "ShortName",
+   "displayName": "Short name",
+   "type": "Text"
+  },
+  {
+   "internalName": "Storyline",
+   "displayName": "Storyline",
+   "type": "Text"
+  },
+  {
+   "internalName": "Industry",
+   "displayName": "Industry",
+   "type": "Text"
+  },
+  {
+   "internalName": "Department",
+   "displayName": "Department",
+   "type": "Text"
+  },
+  {
+   "internalName": "Priority",
+   "displayName": "Priority",
+   "type": "Note"
+  },
+  {
+   "internalName": "Pain",
+   "displayName": "Pain",
+   "type": "Note"
+  },
+  {
+   "internalName": "Goal",
+   "displayName": "Goal",
+   "type": "Note"
+  },
+  {
+   "internalName": "BrandColor",
+   "displayName": "Brand color",
+   "type": "Text"
+  },
+  {
+   "internalName": "AccentColor",
+   "displayName": "Accent color",
+   "type": "Text"
+  },
+  {
+   "internalName": "HookLine",
+   "displayName": "Hook line",
+   "type": "Note"
+  },
+  {
+   "internalName": "CloseLine",
+   "displayName": "Close line",
+   "type": "Note"
+  },
+  {
+   "internalName": "StoryStatus",
+   "displayName": "Story status",
+   "type": "Choice",
+   "choices": [
+    "Draft",
+    "Ready",
+    "Shared"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Draft"
+   }
+  },
+  {
+   "internalName": "Logo",
+   "displayName": "Logo",
+   "type": "Note"
+  },
+  {
+   "internalName": "StoryStyle",
+   "displayName": "Look",
+   "type": "Text"
+  },
+  {
+   "internalName": "Owner",
+   "displayName": "Owner",
+   "type": "Text"
+  },
+  {
+   "internalName": "Website",
+   "displayName": "Website",
+   "type": "Text"
+  },
+  {
+   "internalName": "Headquarters",
+   "displayName": "Headquarters",
+   "type": "Text"
+  },
+  {
+   "internalName": "CompanySize",
+   "displayName": "Company size",
+   "type": "Text"
+  },
+  {
+   "internalName": "Sources",
+   "displayName": "Sources",
+   "type": "Note"
+  },
+  {
+   "internalName": "ResearchNotes",
+   "displayName": "Research notes",
+   "type": "Note"
+  },
+  {
+   "internalName": "StoryFile",
+   "displayName": "Story file",
+   "type": "Text"
+  },
+  {
+   "internalName": "WorldSettings",
+   "displayName": "World settings",
+   "type": "Note"
+  }
+ ]
+}

@@ -5,6 +5,7 @@ Complete, reusable sample kits for trying SharePoint scenarios on a test site. "
 | Solution | What it explores | Status |
 |---|---|---|
 | [Client Hub for SharePoint](./client-hub-for-sharepoint/) | A lightweight client tracker built from related lists, formatting, and optional Copilot skills and a dashboard | Experimental; tenant validation required |
+| [Story Hub](./story-hub/) | Official storylines personalized per customer, with a 3D player, review forms, and an install/build kit | Experimental; tenant validation required |
 
 ## Where things belong
 

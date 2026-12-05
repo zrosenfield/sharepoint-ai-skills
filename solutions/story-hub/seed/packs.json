@@ -1,0 +1,98 @@
+[
+ {
+  "Title": "Financial services",
+  "PackType": "Industry",
+  "FocusFunction": "Finance",
+  "ContentTypes": "loan files, KYC records, credit memos and board packs",
+  "MessyFiles": "KYC_scan_0042.pdf|Credit memo FINAL v7.docx|Copy of Copy of rates.xlsx|board pack OLD.pptx|loan_file (3).pdf|untitled.docx",
+  "KnowledgeExample": "a lending policy hub that loan officers and agents both rely on",
+  "PublishExample": "a weekly risk page for the credit committee"
+ },
+ {
+  "Title": "Life sciences",
+  "PackType": "Industry",
+  "FocusFunction": "Manufacturing",
+  "ContentTypes": "batch records, SOPs, trial protocols and regulatory submissions",
+  "MessyFiles": "SOP-114 rev C (old).docx|batch_record_scan.pdf|protocol_v12_FINAL.docx|CMC notes (2).docx|Copy of stability data.xlsx|untitled.pptx",
+  "KnowledgeExample": "a quality knowledge base that always answers from the current SOP",
+  "PublishExample": "a site-readiness page for every trial"
+ },
+ {
+  "Title": "Retail",
+  "PackType": "Industry",
+  "FocusFunction": "Sales",
+  "ContentTypes": "planograms, supplier contracts, store playbooks and promo calendars",
+  "MessyFiles": "planogram_Q3_FINAL2.pptx|store playbook OLD.docx|Copy of promo calendar.xlsx|supplier_terms_scan.pdf|notes (4).docx|untitled.xlsx",
+  "KnowledgeExample": "a store operations hub that every associate and agent can ask",
+  "PublishExample": "a weekly promo brief for every region"
+ },
+ {
+  "Title": "Manufacturing",
+  "PackType": "Industry",
+  "FocusFunction": "Manufacturing",
+  "ContentTypes": "work instructions, specs, supplier quality reports and maintenance logs",
+  "MessyFiles": "WI-2231 rev B FINAL.pdf|spec_sheet (2).pdf|Copy of PPAP tracker.xlsx|maint_log_scan_88.pdf|8D report OLD.docx|untitled.docx",
+  "KnowledgeExample": "a plant knowledge base that answers “how do we do this here?”",
+  "PublishExample": "a live line-performance page for every shift"
+ },
+ {
+  "Title": "Healthcare",
+  "PackType": "Industry",
+  "FocusFunction": "None",
+  "ContentTypes": "clinical policies, credentialing files, care pathways and payer contracts",
+  "MessyFiles": "policy_ICU_v9_FINAL.docx|credentialing scan 0193.pdf|Copy of payer rates.xlsx|care pathway OLD.pptx|minutes (3).docx|untitled.pdf",
+  "KnowledgeExample": "a clinical policy hub that nurses and agents can both ask",
+  "PublishExample": "a monthly quality page for every unit"
+ },
+ {
+  "Title": "Legal",
+  "PackType": "Department",
+  "FocusFunction": "Legal",
+  "Prompt": "Find every contract that renews next quarter and flag the non-standard terms.",
+  "AutomateExample": "contract intake: the skill checks each request against your playbook, and counsel approves only the exceptions"
+ },
+ {
+  "Title": "Finance",
+  "PackType": "Department",
+  "FocusFunction": "Finance",
+  "Prompt": "Summarize this month's variance notes from every site into one brief for the CFO.",
+  "AutomateExample": "month-end close: the skill gathers every variance note and drafts the commentary, and controllers approve the numbers"
+ },
+ {
+  "Title": "Sales",
+  "PackType": "Department",
+  "FocusFunction": "Sales",
+  "Prompt": "Pull together everything on our top renewal and draft the account brief.",
+  "AutomateExample": "RFP responses: the skill drafts each answer from approved content, and an owner signs off"
+ },
+ {
+  "Title": "Procurement",
+  "PackType": "Department",
+  "FocusFunction": "Procurement",
+  "Prompt": "Compare our top three supplier agreements and draft the renewal brief.",
+  "AutomateExample": "supplier onboarding: the skill checks every document, and procurement approves only the exceptions"
+ },
+ {
+  "Title": "HR",
+  "PackType": "Department",
+  "FocusFunction": "None",
+  "Prompt": "Draft a first-week guide for new hires from our current policies and benefits files.",
+  "AutomateExample": "policy questions: the skill answers from current policy, and HR approves anything sensitive"
+ },
+ {
+  "Title": "Retail",
+  "PackType": "Industry",
+  "FocusFunction": "Store operations",
+  "ContentTypes": "price files, promo plans, store playbooks and supplier terms",
+  "Storyline": "agent-rewind",
+  "WorldSettings": "agents: Promo pricing agent | Store ops helper | Merch planner | Supplier assistant | Returns agent | HR helper\nimpact: hundreds of price files and store channels changed overnight\ndestination: Stores open on time\ndestinationnote: {{short}}, before the doors open"
+ },
+ {
+  "Title": "Financial services",
+  "PackType": "Industry",
+  "FocusFunction": "Risk and compliance",
+  "ContentTypes": "loan files, KYC records, credit memos and board packs",
+  "Storyline": "agent-rewind",
+  "WorldSettings": "agents: Loan ops agent | KYC assistant | Credit memo writer | Advisor helper | Compliance checker | HR helper\nimpact: loan files and client records changed overnight\ndestination: Open for business\ndestinationnote: {{short}}, audit-ready by morning"
+ }
+]

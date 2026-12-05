@@ -1,0 +1,243 @@
+{
+ "id": "story-hub",
+ "name": "Story Hub",
+ "version": "1.3.0",
+ "description": "Marketing sets official storylines; sellers personalize them per customer and share one link that plays the story as an animated 3D storyboard. Built on SharePoint lists, an HTML player page and Copilot in SharePoint skills.",
+ "site": {
+  "type": "CommunicationSite",
+  "defaultName": "Story Hub",
+  "description": "Official stories from marketing, personalized by sellers for every customer."
+ },
+ "lists": [
+  {
+   "key": "storylines",
+   "file": "lists/storylines.json"
+  },
+  {
+   "key": "scenes",
+   "file": "lists/scenes.json"
+  },
+  {
+   "key": "customers",
+   "file": "lists/customers.json"
+  },
+  {
+   "key": "changes",
+   "file": "lists/changes.json"
+  },
+  {
+   "key": "looks",
+   "file": "lists/looks.json"
+  },
+  {
+   "key": "packs",
+   "file": "lists/packs.json"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "AgentAssets",
+   "description": "Skills Copilot uses on this site."
+  }
+ ],
+ "seed": [
+  {
+   "list": "storylines",
+   "file": "seed/storylines.json",
+   "always": true
+  },
+  {
+   "list": "scenes",
+   "file": "seed/scenes.json",
+   "always": true
+  },
+  {
+   "list": "packs",
+   "file": "seed/packs.json",
+   "always": true
+  },
+  {
+   "list": "looks",
+   "file": "seed/looks.json",
+   "always": true
+  },
+  {
+   "list": "customers",
+   "file": "seed/customers.json",
+   "sample": true
+  },
+  {
+   "list": "changes",
+   "file": "seed/changes.json",
+   "sample": true
+  }
+ ],
+ "build": {
+  "script": "build/build_pages.py",
+  "usage": "python3 build/build_pages.py <install.json> <snapshot.json> <out_dir>",
+  "requires": [
+   "python3",
+   "Pillow"
+  ],
+  "outputs": [
+   "Storyboard.html",
+   "Home.html",
+   "forms/personalize-story/story-form.html",
+   "forms/storyline-designer/storyboard-form.html",
+   "forms/look-designer/look-form.html"
+  ]
+ },
+ "pages": [
+  {
+   "file": "Storyboard.html"
+  },
+  {
+   "file": "Home.html",
+   "homepage": true
+  }
+ ],
+ "files": [
+  {
+   "from": "site/SHAREPOINT.md",
+   "to": "AgentAssets"
+  },
+  {
+   "from": "../../Skills/personalize-story/SKILL.md",
+   "to": "AgentAssets/Skills/personalize-story"
+  },
+  {
+   "from": "forms/personalize-story/story-form.html",
+   "to": "AgentAssets/StoryHub/forms/personalize-story"
+  },
+  {
+   "from": "../../Skills/storyline-designer/SKILL.md",
+   "to": "AgentAssets/Skills/storyline-designer"
+  },
+  {
+   "from": "forms/storyline-designer/storyboard-form.html",
+   "to": "AgentAssets/StoryHub/forms/storyline-designer"
+  },
+  {
+   "from": "../../Skills/storyline-designer/references/SCENE_TYPES.md",
+   "to": "AgentAssets/Skills/storyline-designer/references"
+  },
+  {
+   "from": "../../Skills/look-designer/SKILL.md",
+   "to": "AgentAssets/Skills/look-designer"
+  },
+  {
+   "from": "forms/look-designer/look-form.html",
+   "to": "AgentAssets/StoryHub/forms/look-designer"
+  },
+  {
+   "from": "assets/story-images/agent-rewind--financial-services.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/agent-rewind--generic.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/agent-rewind--retail.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/financial-services.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/generic.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/healthcare.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/life-sciences.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/manufacturing.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  },
+  {
+   "from": "assets/story-images/retail.jpg",
+   "to": "AgentAssets/Story images",
+   "binary": true
+  }
+ ],
+ "after": [
+  "Publish Home.html and Storyboard.html (open each page and choose Publish changes); customer links only work on published pages.",
+  "Set Home.html as the site home page (the installer does this once Home.html is published).",
+  "To share stories with people outside the hub, share Storyboard.html (view only); customer links then work for them without list access.",
+  "Open Copilot on the site and try: \"Personalize a story for <customer>\", \"Draft a storyline from <deck>\", \"Design a look from our brand kit\"."
+ ],
+ "refresh": "Rebuild Storyboard.html and Home.html from the lists and upload them, so customer links carry marketing's latest published storylines. Run after publishing a storyline.",
+ "fetch": {
+  "note": "Every file is text except the images; each image also ships as <name>.b64 (base64 text). An installer that can only fetch text takes the .b64 copies.",
+  "skip": [
+   "build/test/**",
+   "build/out*/**",
+   "build/live_*.json",
+   "build/snap*.json",
+   "build/plan_*.json",
+   "build/args_*.json",
+   "build/hub_*.json",
+   "docs/**",
+   "CHANGELOG.md"
+  ]
+ },
+ "installer": {
+  "planner": "build/make_plan.py",
+  "snapshot": "build/snapshot.py",
+  "phases": [
+   "site",
+   "lists",
+   "install",
+   "seed",
+   "read",
+   "build",
+   "upload",
+   "views",
+   "homepage",
+   "after"
+  ]
+ },
+ "repository": "https://github.com/zrosenfield/sharepoint-ai-skills",
+ "repositoryPath": "solutions/story-hub",
+ "views": [
+  {
+   "list": "looks",
+   "name": "Look gallery",
+   "layout": "CUSTOMHTML",
+   "html": "views/looks-gallery.html",
+   "viewFields": [
+    "LinkTitle",
+    "Key",
+    "LookType",
+    "BaseLook",
+    "MenuNote",
+    "Scheme",
+    "Swatch",
+    "Background",
+    "Accent1",
+    "Accent2",
+    "HeadingFont",
+    "CityStyle",
+    "SharedStyles",
+    "SortOrder",
+    "HideFromMenu"
+   ],
+   "query": "<OrderBy><FieldRef Name=\"SortOrder\" Ascending=\"TRUE\" /></OrderBy>"
+  }
+ ]
+}

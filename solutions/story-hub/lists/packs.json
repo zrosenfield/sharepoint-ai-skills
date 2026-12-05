@@ -1,0 +1,70 @@
+{
+ "name": "Audience Packs",
+ "url": "Audience Packs",
+ "titleLabel": "Audience",
+ "description": "Words for an industry or a department, used by every storyline's {{tokens}}.",
+ "columns": [
+  {
+   "internalName": "PackType",
+   "displayName": "Pack type",
+   "type": "Choice",
+   "choices": [
+    "Industry",
+    "Department"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Industry"
+   }
+  },
+  {
+   "internalName": "FocusFunction",
+   "displayName": "Focus function",
+   "type": "Text"
+  },
+  {
+   "internalName": "ContentTypes",
+   "displayName": "Content types",
+   "type": "Note"
+  },
+  {
+   "internalName": "MessyFiles",
+   "displayName": "Messy files",
+   "type": "Note"
+  },
+  {
+   "internalName": "KnowledgeExample",
+   "displayName": "Knowledge example",
+   "type": "Note"
+  },
+  {
+   "internalName": "PublishExample",
+   "displayName": "Publish example",
+   "type": "Note"
+  },
+  {
+   "internalName": "Prompt",
+   "displayName": "Prompt",
+   "type": "Note"
+  },
+  {
+   "internalName": "AutomateExample",
+   "displayName": "Automate example",
+   "type": "Note"
+  },
+  {
+   "internalName": "Phrases",
+   "displayName": "Phrases",
+   "type": "Note"
+  },
+  {
+   "internalName": "Storyline",
+   "displayName": "Storyline",
+   "type": "Text"
+  },
+  {
+   "internalName": "WorldSettings",
+   "displayName": "World settings",
+   "type": "Note"
+  }
+ ]
+}

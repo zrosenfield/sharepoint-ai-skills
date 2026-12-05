@@ -30,6 +30,8 @@ Solutions are complete samples to try on a test site, not production-ready or su
 
 Start with [Client Hub for SharePoint](./solutions/client-hub-for-sharepoint/): three related lists for clients, projects, and activity, with deployment/removal scripts, formatting, fictional sample data, an optional dashboard, and five Copilot skills. Its [manual setup guide](./solutions/client-hub-for-sharepoint/SETUP.md) is an alternative to running the browser script.
 
+[Story Hub](./solutions/story-hub/) turns official storylines into customer-specific browser presentations, with six lists, a 3D player, fictional starter content, and three linked SharePoint skills. Its [installation guide](./solutions/story-hub/INSTALL.md) covers the Cowork workflow, Python planning/build scripts, refresh, and removal.
+
 ## Running Demos
 
 Demo scripts use site-agnostic defaults. Put real SharePoint URLs in the gitignored `tools/demo.vars.json`; never edit a `.demo` file to insert a tenant or site URL.

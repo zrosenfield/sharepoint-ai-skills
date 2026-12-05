@@ -31,7 +31,9 @@ Each installable skill is stored directly at `Skills/<skill-name>/SKILL.md`, fol
 | [`list-formatting`](./list-formatting/) | Creates SharePoint list-formatting JSON |
 | [`log-client-activity`](./log-client-activity/) | Previews and records Client Hub activity after confirmation |
 | [`log-knowledge-gap`](./log-knowledge-gap/) | Records unanswered questions and routes them |
+| [`look-designer`](./look-designer/) | Reviews and saves a Story Hub brand-look variation |
 | [`meeting-notes`](./meeting-notes/) | Converts transcripts into meeting notes |
+| [`personalize-story`](./personalize-story/) | Reviews and saves a customer's version of a Story Hub storyline |
 | [`project-brief`](./project-brief/) | Develops decision-ready project briefs |
 | [`quarterly-expense-report`](./quarterly-expense-report/) | Creates quarterly expense reports |
 | [`ralph-loop`](./ralph-loop/) | Applies an iterative self-evaluation loop |
@@ -39,11 +41,14 @@ Each installable skill is stored directly at `Skills/<skill-name>/SKILL.md`, fol
 | [`setup-client-hub`](./setup-client-hub/) | Builds the experimental Client Hub lists, columns, and views |
 | [`site-analyzer`](./site-analyzer/) | Analyzes SharePoint project sites |
 | [`style-guidelines`](./style-guidelines/) | Provides a brand-style skill template |
+| [`storyline-designer`](./storyline-designer/) | Drafts and reviews Story Hub storylines and official scenes |
 | [`uppababy-brand-review`](./uppababy-brand-review/) | Experimental brand-compliance demo |
 | [`weekly-client-review`](./weekly-client-review/) | Reviews Client Hub portfolio health and upcoming work |
 | [`youtube-description`](./youtube-description/) | Generates descriptions from video transcripts |
 
 The five Client Hub skills use the list design in [Client Hub for SharePoint](../solutions/client-hub-for-sharepoint/). Install `setup-client-hub` to try building the lists with Copilot, or set up the lists using the kit before using the four day-to-day skills.
+
+The three Story Hub skills require the [Story Hub kit](../solutions/story-hub/) and its deployed interactive forms. Uploading the prose skill folders alone does not install the lists or forms. Installation code stays with the solution, not in `Skills/`.
 
 ## Graduated to PnP
 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look gallery</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:#0B0F1E;color:#E6ECFF;padding:28px 28px 40px;min-height:100vh}
+.top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+h1{font:700 26px/1.1 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.02em}
+.sub{color:#AEB8DC;font-size:13.5px;margin:6px 0 18px;max-width:760px;line-height:1.5}
+.sp{flex:1}
+.seg{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{font:600 12.5px "Segoe UI",sans-serif;color:#C9D2F2;background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.seg button.on{background:#fff;color:#0B0F1E}
+.badge{font-size:11.5px;color:#7A86B4;display:inline-flex;align-items:center;gap:6px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--d,#7A86B4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:18px}
+.card{border-radius:18px;overflow:hidden;background:#141A31;border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column}
+.pv{position:relative;height:210px;background:var(--l0);overflow:hidden;isolation:isolate;padding:22px 22px 0;color:var(--ink)}
+.pv::before,.pv::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.kick{font:700 10.5px/1 "Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;opacity:.85}
+.kick i{width:18px;height:18px;border-radius:5px;background:var(--l1);color:#fff;font-style:normal;display:grid;place-items:center;font-size:10px}
+.hd{margin-top:12px;font:650 27px/1.02 var(--hf,"Segoe UI Variable Display","Segoe UI",sans-serif);letter-spacing:-.03em;max-width:250px}
+.hd em{font-style:normal}
+.st{display:inline-flex;gap:8px;align-items:baseline;margin-top:12px;font-size:11.5px;opacity:.9}
+.st b{font:700 20px/1 var(--hf,"Segoe UI",sans-serif);color:var(--l1)}
+.city{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:flex-end;gap:5px;padding:0 18px}
+.city span{flex:1;border-radius:2px 2px 0 0}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm h2{font-size:18px;letter-spacing:-.01em}
+.ty{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#C9D2F2}
+.ty.hid{background:rgba(255,120,120,.15);color:#FFB3B3}
+.note{font-size:13.5px;color:#AEB8DC;line-height:1.45;min-height:19px}
+.facts{display:flex;gap:6px;flex-wrap:wrap}
+.f{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#DCE3FF}
+.f b{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#8F9AC6;margin-right:5px}
+.sw{display:flex;gap:8px}
+.sw div{flex:1;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.sw i{display:block;height:26px}
+.sw small{display:block;font:11px Consolas,monospace;color:#AEB8DC;padding:5px 7px;background:#0F1428}
+.use{margin-top:auto;font-size:12px;color:#8F9AC6;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.use code{font:12px Consolas,monospace;color:#fff;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.empty{color:#AEB8DC;margin-top:24px}
+/* look motifs (same as the hub cards) */
+.m-night{--ink:#fff}
+.m-night::before{inset:0;background:radial-gradient(circle at 88% 8%,color-mix(in srgb,var(--l2) 70%,transparent),transparent 42%),radial-gradient(circle at 8% 120%,color-mix(in srgb,var(--l1) 60%,transparent),transparent 50%)}
+.m-night::after{inset:0;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px) 0 0/14px 14px;-webkit-mask:linear-gradient(90deg,transparent 40%,#000);mask:linear-gradient(90deg,transparent 40%,#000)}
+.m-night .hd em{background:linear-gradient(90deg,var(--l1),var(--l2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-night .city span{background:linear-gradient(180deg,color-mix(in srgb,var(--l1) 80%,#fff),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--l1) 60%,transparent);opacity:.75}
+.m-systems{--ink:#F6F7F9}
+.m-systems::before{inset:0;background:linear-gradient(rgba(246,247,249,.06) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(246,247,249,.06) 1px,transparent 1px) 0 0/16px 16px,radial-gradient(circle at 92% 0%,color-mix(in srgb,var(--l1) 40%,transparent),transparent 45%)}
+.m-systems::after{inset:10px;z-index:0;background:linear-gradient(var(--l1),var(--l1)) 0 0/16px 2px no-repeat,linear-gradient(var(--l1),var(--l1)) 0 0/2px 16px no-repeat,linear-gradient(var(--l1),var(--l1)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--l1),var(--l1)) 100% 100%/2px 16px no-repeat}
+.m-systems .kick{font-family:"Cascadia Code",Consolas,monospace;color:var(--l2)}.m-systems .kick i{border-radius:2px}
+.m-systems .hd em{color:var(--l1)}.m-systems .st b{font-family:"Cascadia Code",Consolas,monospace;color:var(--l2)}
+.m-systems .city span{background:transparent;border:1px solid color-mix(in srgb,var(--l2) 70%,transparent);border-bottom:0;border-radius:0}
+.m-model{--ink:#1B1A1F}
+.m-model::before{width:230px;height:230px;right:-60px;top:-120px;border-radius:50%;background:var(--l1);filter:blur(44px);opacity:.5}
+.m-model::after{width:210px;height:210px;right:80px;top:-40px;border-radius:50%;background:var(--l2);filter:blur(50px);opacity:.4}
+.m-model .hd{font-weight:600}.m-model .hd em{background:linear-gradient(90deg,var(--l1),var(--l2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-model .city span{background:#fff;border:1px solid rgba(0,0,0,.12);border-bottom:0;box-shadow:0 -4px 12px rgba(0,0,0,.06)}
+.m-precision{--ink:#111827}
+.m-precision::before{inset:0;background:linear-gradient(color-mix(in srgb,var(--l2) 20%,transparent) 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,color-mix(in srgb,var(--l2) 20%,transparent) 1px,transparent 1px) 0 0/12px 12px;-webkit-mask:linear-gradient(100deg,transparent 45%,#000 80%);mask:linear-gradient(100deg,transparent 45%,#000 80%)}
+.m-precision::after{right:24px;top:20px;width:70px;height:70px;border:1.5px solid var(--l2);border-radius:50%}
+.m-precision .hd{font-weight:300;letter-spacing:-.04em}.m-precision .hd em{color:var(--l2);font-weight:500}.m-precision .kick i{border-radius:50%;background:var(--l2)}
+.m-precision .city span{background:rgba(255,255,255,.85);border:1px solid color-mix(in srgb,var(--l2) 40%,transparent);border-bottom:0}
+.m-exuberant{--ink:#211634}
+.m-exuberant::before{width:150px;height:150px;right:-34px;top:-50px;border-radius:50%;background:var(--l1)}
+.m-exuberant::after{width:56px;height:56px;right:100px;top:70px;border-radius:50%;background:var(--l2);box-shadow:3px 3px 0 var(--ink)}
+.m-exuberant .hd{font-weight:900}.m-exuberant .hd em{background:var(--l1);color:#fff;padding:0 .12em;border-radius:.14em;box-shadow:.05em .05em 0 var(--ink)}
+.m-exuberant .kick i{background:var(--l2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.m-exuberant .city span{border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0}.m-exuberant .city span:nth-child(3n+1){background:var(--l2)}.m-exuberant .city span:nth-child(3n+2){background:#FFC6D3}.m-exuberant .city span:nth-child(3n){background:#B8F0E8}
+.m-typographic{--ink:#111}
+.m-typographic::after{right:-12px;top:-6px;width:110px;height:80px;background:var(--l2);transform:skewX(-14deg)}
+.m-typographic .hd{font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.9}.m-typographic .hd em{background:var(--l2);padding:0 .06em}
+.m-typographic .kick i{border-radius:0;background:#111;color:var(--l2)}
+.m-typographic .city span{background:#111;border-radius:0}.m-typographic .city span:nth-child(4n){background:var(--l2)}
+.m-disruption{--ink:#292524}
+.m-disruption::before{inset:0;background:linear-gradient(115deg,transparent 62%,var(--l2) 62%,var(--l2) 72%,transparent 72%,transparent 76%,color-mix(in srgb,var(--l1) 80%,transparent) 76%,color-mix(in srgb,var(--l1) 80%,transparent) 78%,transparent 78%)}
+.m-disruption .hd{font-family:var(--hf,Georgia,"Times New Roman",serif);font-weight:700;letter-spacing:-.02em}.m-disruption .hd em{font-style:italic;color:var(--l2)}
+.m-disruption .kick i{border-radius:0;background:var(--l2)}
+.m-disruption .city span{background:var(--l1);border-radius:0;opacity:.85}.m-disruption .city span:nth-child(3n){background:var(--l2)}
+.m-geometric{--ink:#172554}
+.m-geometric::before{width:120px;height:120px;right:-34px;top:-34px;border-radius:50%;background:var(--l1)}
+.m-geometric::after{right:30px;top:96px;width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:48px solid var(--l2)}
+.m-geometric .hd{font-weight:800}.m-geometric .hd em{color:var(--l2)}.m-geometric .kick i{border-radius:50%;background:var(--l2)}
+.m-geometric .city span{background:var(--l1);border-radius:999px 999px 0 0}.m-geometric .city span:nth-child(3n){background:var(--l2);border-radius:0}
+.blk .pv{height:120px}
+</style></head>
+<body>
+<div class="top"><div><h1>Look gallery</h1></div><span class="sp"></span>
+<div class="seg" id="tabs"><button data-t="looks" class="on">Looks</button><button data-t="dark">Dark</button><button data-t="light">Light</button><button data-t="blocks">Building blocks</button></div></div>
+<p class="sub" id="sub">Every look the story player can wear. Pick one for a customer story by setting its <b>Look</b> on the Customers list, or set a storyline's <b>Default look</b>. Marketing adds new looks as rows here.</p>
+<span class="badge" id="src"></span>
+<div class="grid" id="grid"></div>
+<script type="application/json" id="snapshot">[{"Title": "Shared styles: Presentation", "Key": "pre", "HeadingFont": "Default", "LookType": "Shared styles", "Scheme": "Dark", "SharedStyles": "Presentation", "CityStyle": "Auto", "SortOrder": "900", "HideFromMenu": "No"}, {"Title": "Shared styles: Signature", "Key": "sig", "HeadingFont": "Default", "LookType": "Shared styles", "Scheme": "Dark", "SharedStyles": "Signature", "CityStyle": "Auto", "SortOrder": "910", "HideFromMenu": "No"}, {"Title": "Signature", "Key": "signature", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "Dark and glowing; files morph in space", "Scheme": "Dark", "SharedStyles": "Signature", "Swatch": "#0B0F1E, #35B6FF, #B880FF", "CityStyle": "Night city", "SortOrder": "10", "HideFromMenu": "No"}, {"Title": "Aurora", "Key": "aurora", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "Independent soft-light blue and violet look", "Scheme": "Light", "SharedStyles": "Presentation", "Swatch": "#F4F6F8, #C03BC4, #0078D4", "CityStyle": "Architect's model", "SortOrder": "20", "HideFromMenu": "No"}, {"Title": "Atmospheric Precision", "Key": "precision", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "Paper-white files in soft light", "Scheme": "Light", "SharedStyles": "Presentation", "Swatch": "#EAF3FC, #111827, #8B83DB", "CityStyle": "Architect's model", "SortOrder": "30", "HideFromMenu": "No"}, {"Title": "Exuberant Expression", "Key": "exuberant", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "Big color, chunky outlines, bold statements", "Scheme": "Light", "SharedStyles": "Presentation", "Swatch": "#FFF7EC, #FF3864, #FFD23F", "CityStyle": "Poster", "SortOrder": "40", "HideFromMenu": "No"}, {"Title": "Interactive Systems", "Key": "systems", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "A live field of files, instrument-panel type", "Scheme": "Dark", "SharedStyles": "Signature", "Swatch": "#0F1015, #FF513D, #6EE7B7", "CityStyle": "Night city", "SortOrder": "50", "HideFromMenu": "No"}, {"Title": "Typographic Impact", "Key": "typographic", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "Poster-scale words, black and yellow", "Scheme": "Light", "SharedStyles": "Presentation", "Swatch": "#FAF7F0, #111111, #FFD600", "CityStyle": "Poster", "SortOrder": "60", "HideFromMenu": "No"}, {"Title": "Controlled Disruption", "Key": "disruption", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "An editorial zine: serif, paper grain, hard shadows", "Scheme": "Light", "SharedStyles": "Presentation", "Swatch": "#E7E0D2, #292524, #E14D38", "CityStyle": "Poster", "SortOrder": "70", "HideFromMenu": "No"}, {"Title": "Geometric Wit", "Key": "geometric", "HeadingFont": "Default", "LookType": "Full look", "MenuNote": "Flat shapes, primary color, negative space", "Scheme": "Light", "SharedStyles": "Presentation", "Swatch": "#FFF8E9, #172554, #F43F5E", "CityStyle": "Poster", "SortOrder": "80", "HideFromMenu": "No"}]</script>
+<script>
+(function(){
+function nk(x){return String(x==null?"":x).replace(/_x([0-9a-fA-F]{4})_/g,function(s,c){return String.fromCharCode(parseInt(c,16));}).replace(/[^A-Za-z0-9]/g,"").toLowerCase();}
+function val(v){if(v==null)return"";if(Array.isArray(v))return v.map(val).join(", ");if(typeof v==="object")return val(v.Value!=null?v.Value:(v.LookupValue!=null?v.LookupValue:(v.Label||v.title||"")));return String(v).trim();}
+function norm(o){var r={};Object.keys(o||{}).forEach(function(k){var n=nk(k);if(!(n in r)||r[n]==="")r[n]=val(o[k]);});return r;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hx(c){c=String(c||"").trim();return /^#[0-9a-f]{6}$/i.test(c)?c.toUpperCase():"";}
+var LIVE=window.__SP_ROWS_LOADED__===true, RAW=LIVE?(window.__SP_ROWS__||[]):JSON.parse(document.getElementById("snapshot").textContent);
+var SNAP=JSON.parse(document.getElementById("snapshot").textContent).map(norm), BUILT={"signature": {"swatch": "#0B0F1E, #35B6FF, #B880FF", "scheme": "Dark", "city": "night"}, "aurora": {"swatch": "#F4F6F8, #C03BC4, #0078D4", "scheme": "Light", "city": "model"}, "precision": {"swatch": "#EAF3FC, #111827, #8B83DB", "scheme": "Light", "city": "model"}, "exuberant": {"swatch": "#FFF7EC, #FF3864, #FFD23F", "scheme": "Light", "city": "poster"}, "systems": {"swatch": "#0F1015, #FF513D, #6EE7B7", "scheme": "Dark", "city": "night"}, "typographic": {"swatch": "#FAF7F0, #111111, #FFD600", "scheme": "Light", "city": "poster"}, "disruption": {"swatch": "#E7E0D2, #292524, #E14D38", "scheme": "Light", "city": "poster"}, "geometric": {"swatch": "#FFF8E9, #172554, #F43F5E", "scheme": "Light", "city": "poster"}}, CITYN={night:"Night city",model:"Architect's model",poster:"Poster"};
+function fill(r){var m=null;for(var i=0;i<SNAP.length;i++){var x=SNAP[i];if((r.id&&x.id===r.id)||(r.key&&nk(x.key)===nk(r.key))){m=x;break;}}
+ if(m)Object.keys(m).forEach(function(k){if(r[k]==null||r[k]==="")r[k]=m[k];});
+ var b=BUILT[nk(r.key)];if(b&&/full/i.test(r.looktype||"Full")){if(!r.swatch)r.swatch=b.swatch;if(!r.scheme)r.scheme=b.scheme;if(!r.citystyle||/auto/i.test(r.citystyle))r.citystyle=CITYN[b.city]||r.citystyle;}
+ return r;}
+var R=RAW.map(norm).map(fill);
+var src=document.getElementById("src");src.textContent=(LIVE?"Live from the Looks list":"Saved copy")+" \u00b7 "+R.length+" rows";src.style.setProperty("--d",LIVE?"#5AD6A0":"#7A86B4");
+var MOT={signature:"night",systems:"systems",aurora:"model",precision:"precision",exuberant:"exuberant",typographic:"typographic",disruption:"disruption",geometric:"geometric"};
+var CITY={nightcity:"night",architectsmodel:"model",poster:"exuberant"};
+function kind(r){var t=nk(r.looktype);return /shared/.test(t)?"shared":/full/.test(t)?"full":"variation";}
+function yes(v){return /^(yes|true|1)$/i.test(String(v||"").trim());}
+var FULL={};R.forEach(function(r){if(kind(r)==="full"){FULL[nk(r.title)]=r;FULL[nk(r.key)]=r;}});
+function swOf(r){var s=String(r.swatch||"").split(/[,\s]+/).map(hx).filter(Boolean);return s;}
+function resolve(r){var k=kind(r),base=FULL[nk(r.baselook)]||{},bs=swOf(base),s=swOf(r);
+ if(k!=="full"){s=[hx(r.background)||bs[0]||"#0B0F1E",hx(r.accent1)||bs[1]||"#35B6FF",hx(r.accent2)||bs[2]||"#B880FF"];}
+ if(s.length<3)s=(s.concat(bs,["#0B0F1E","#35B6FF","#B880FF"])).slice(0,3);
+ var mkey=k==="full"?nk(r.key):nk(base.key), cs=nk(r.citystyle);
+ var motif=(cs&&CITY[cs]&&!(k==="full"&&MOT[mkey]))?CITY[cs]:(MOT[mkey]||CITY[nk(base.citystyle)]||"night");
+ var scheme=r.scheme||base.scheme||"Dark", city=(r.citystyle&&!/auto/i.test(r.citystyle))?r.citystyle:(base.citystyle||"Auto");
+ var hf=/condensed/i.test(r.headingfont)?'"Bahnschrift Condensed","Arial Narrow","Segoe UI",sans-serif':/serif/i.test(r.headingfont)&&!/sans/i.test(r.headingfont)?'Georgia,"Times New Roman",serif':"";
+ return {r:r,kind:k,sw:s,motif:motif,scheme:scheme,city:city,hf:hf,base:k==="full"?"":(base.title||r.baselook||"")};}
+var CITYH=[22,34,16,40,26,18,44,30,20,36,24,14];
+function preview(L,blk){var bars=CITYH.map(function(h){return '<span style="height:'+h+'px"></span>';}).join("");
+ return '<div class="pv m-'+L.motif+'" style="--l0:'+L.sw[0]+';--l1:'+L.sw[1]+';--l2:'+L.sw[2]+(L.hf?';--hf:'+L.hf:'')+'">'+
+  (blk?'<div class="kick"><i>&#9670;</i>Shared styling</div><div class="hd" style="font-size:22px">'+esc(L.r.sharedstyles||L.r.title)+'</div>':
+  '<div class="kick"><i>02</i>The problem</div><div class="hd">Put Zava\u2019s <em>content</em> to work.</div><div class="st"><b>1,240</b>files found overnight</div><div class="city">'+bars+'</div>')+'</div>';}
+function card(L){var r=L.r,blk=L.kind==="shared";
+ var users=blk?R.filter(function(x){return kind(x)==="full"&&nk(x.sharedstyles)===nk(r.sharedstyles);}).map(function(x){return x.title;}):[];
+ return '<div class="card'+(blk?' blk':'')+'">'+preview(L,blk)+'<div class="info"><div class="nm"><h2>'+esc(blk?r.title.replace(/^shared styles:\s*/i,""):r.title)+'</h2><span class="ty">'+(L.kind==="full"?"Full look":L.kind==="variation"?"Variation":"Building block")+'</span>'+(yes(r.hidefrommenu)&&!blk?'<span class="ty hid">Hidden from menu</span>':'')+'</div>'+
+  (blk?'<p class="note">Base styling under '+(users.length?users.length+' look'+(users.length>1?'s':'')+': '+esc(users.join(", ")):'no look yet')+'. Not a look on its own; it never appears in the menu.</p>':
+  '<p class="note">'+esc(r.menunote||(L.kind==="variation"?"A variation of "+L.base+".":""))+'</p>'+
+  '<div class="facts"><span class="f"><b>Scheme</b>'+esc(L.scheme)+'</span><span class="f"><b>3D city</b>'+esc(L.city)+'</span>'+(L.base?'<span class="f"><b>Based on</b>'+esc(L.base)+'</span>':'')+(r.headingfont&&!/default/i.test(r.headingfont)?'<span class="f"><b>Headings</b>'+esc(r.headingfont)+'</span>':'')+'</div>'+
+  '<div class="sw">'+L.sw.map(function(c,i){return '<div><i style="background:'+c+'"></i><small>'+(["Background","Accent","Accent 2"][i])+' '+c+'</small></div>';}).join("")+'</div>'+
+  '<p class="use">Use it: set a customer\u2019s Look to <code>'+esc(r.title)+'</code></p>')+'</div></div>';}
+function order(a,b){var x=parseFloat(a.r.sortorder),y=parseFloat(b.r.sortorder);x=isNaN(x)?500:x;y=isNaN(y)?500:y;return x-y||String(a.r.title).localeCompare(b.r.title);}
+var ALL=R.filter(function(r){return r.title;}).map(resolve).sort(order);
+function tab(){var t=(location.hash.replace("#","")||"looks");if(["looks","dark","light","blocks"].indexOf(t)<0)t="looks";return t;}
+function render(){var t=tab(),list=ALL.filter(function(L){if(t==="blocks")return L.kind==="shared";if(L.kind==="shared")return false;if(t==="dark")return /dark/i.test(L.scheme);if(t==="light")return /light/i.test(L.scheme);return true;});
+ Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.className=b.getAttribute("data-t")===t?"on":"";});
+ document.getElementById("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No looks here yet.</p>';}
+Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.addEventListener("click",function(){location.hash=b.getAttribute("data-t");render();});});
+window.addEventListener("hashchange",render);render();
+})();
+</script></body></html>

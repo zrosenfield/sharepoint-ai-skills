@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design a look</title>
+<style>
+:root{--ink:#14162B;--sub:#5D6080;--line:#E4E6F0;--acc:#5B4BDB}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.top{display:flex;gap:10px;color:var(--sub);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}.top .found{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.stg{--bg:#0B0F1E;--a1:#35B6FF;--a2:#B880FF;--a3:#22D3C5;--a4:#FFC845;--fg:#fff;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/8;padding:34px 38px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(45% 60% at 85% 15%,color-mix(in srgb,var(--a1) 55%,transparent),transparent 70%),radial-gradient(40% 55% at 5% 100%,color-mix(in srgb,var(--a2) 50%,transparent),transparent 70%),var(--bg);color:var(--fg)}
+.stg .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a1)}
+.stg h3{margin:10px 0;font:700 44px/1.02 var(--hf,"Segoe UI Variable Display","Segoe UI",sans-serif);letter-spacing:-.02em;max-width:12em}
+.stg h3 span{display:block;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stg .b{display:inline-block;margin-top:8px;padding:10px 18px;border-radius:999px;background:var(--a1);color:#fff;font-weight:600;font-size:13px;align-self:flex-start}
+.stg .dots{position:absolute;right:30px;bottom:26px;display:flex;gap:8px}.stg .dots i{width:46px;height:46px;border-radius:12px}
+section{margin-top:20px}.q{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}.q .n{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}.q h2{margin:0;font-size:15px}.q .hint{color:var(--sub);font-size:12.5px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}@media (max-width:700px){.row{grid-template-columns:repeat(2,1fr)}}
+.sw{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600}.sw input{width:100%;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip input{position:absolute;opacity:0}.chip label{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;color:var(--sub)}
+.chip label i{width:26px;height:16px;border-radius:4px;display:inline-flex;overflow:hidden}.chip label i b{flex:1}
+.chip input:checked+label{border-color:var(--acc);color:var(--acc);background:#F3F0FF}
+input[type=text]{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px}
+.note{font-size:12.5px;color:#8A5300;background:#FDF8EF;border:1px solid #F3E3C4;border-radius:10px;padding:8px 10px;margin-top:10px}
+.build{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.build .txt{flex:1;min-width:220px}.build .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#B9B4D6}
+button,input[type=submit]{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:linear-gradient(90deg,#5B4BDB,#0078D4)}
+body>button,body>input[type=submit],form>button,form>input[type=submit],.wrap+button,.wrap~button{display:block;margin:14px auto 22px}
+</style>
+</head>
+<body>
+<!-- Copilot fills this block. Nothing else in the file changes. -->
+<script type="application/json" id="form-data">
+{
+ "itemId": null,
+ "name": "Midnight Frontier",
+ "baseLook": "Signature",
+ "background": "#070B1F",
+ "accent1": "#6B4EE6",
+ "accent2": "#2E9E6A",
+ "accent3": "#F6A04D",
+ "accent4": "#35B6FF",
+ "headingFont": "Condensed",
+ "bases": [
+  {
+   "name": "Signature",
+   "dark": true,
+   "swatch": [
+    "#0B0F1E",
+    "#35B6FF",
+    "#B880FF"
+   ]
+  },
+  {
+   "name": "Aurora",
+   "dark": false,
+   "swatch": [
+    "#F4F6F8",
+    "#C03BC4",
+    "#0078D4"
+   ]
+  },
+  {
+   "name": "Atmospheric Precision",
+   "dark": false,
+   "swatch": [
+    "#EAF3FC",
+    "#111827",
+    "#8B83DB"
+   ]
+  },
+  {
+   "name": "Exuberant Expression",
+   "dark": false,
+   "swatch": [
+    "#FFF7EC",
+    "#FF3864",
+    "#FFD23F"
+   ]
+  },
+  {
+   "name": "Interactive Systems",
+   "dark": true,
+   "swatch": [
+    "#0F1015",
+    "#FF513D",
+    "#6EE7B7"
+   ]
+  },
+  {
+   "name": "Typographic Impact",
+   "dark": false,
+   "swatch": [
+    "#FAF7F0",
+    "#111111",
+    "#FFD600"
+   ]
+  },
+  {
+   "name": "Controlled Disruption",
+   "dark": false,
+   "swatch": [
+    "#E7E0D2",
+    "#292524",
+    "#E14D38"
+   ]
+  },
+  {
+   "name": "Geometric Wit",
+   "dark": false,
+   "swatch": [
+    "#FFF8E9",
+    "#172554",
+    "#F43F5E"
+   ]
+  }
+ ],
+ "fonts": [
+  "Default",
+  "Serif",
+  "Condensed",
+  "Rounded",
+  "Mono"
+ ],
+ "source": "From the brand kit",
+ "notes": ""
+}
+</script>
+<div class="wrap" id="app">
+  <div class="top"><span>Design a look</span><span class="found" id="found"></span></div>
+  <div class="stg" id="stage"><div class="k">The story</div><h3>Every story,<span>in your colors.</span></h3><span class="b">Play the story</span><div class="dots"><i id="d1"></i><i id="d2"></i><i id="d3"></i><i id="d4"></i></div></div>
+  <section><div class="q"><div class="n">1</div><h2>Name</h2></div><div class="fld"><input type="text" name="name" id="f_name"></div></section>
+  <section><div class="q"><div class="n">2</div><h2>Start from</h2><span class="hint">The motion, layout and type style come from this look; your colors go on top</span></div><div class="chips" id="bases"></div></section>
+  <section><div class="q"><div class="n">3</div><h2>Colors</h2><span class="hint">Keep the background dark on a dark base and light on a light one</span></div>
+    <div class="row"><label class="sw">Background<input type="color" name="background" id="c0"></label><label class="sw">Accent 1<input type="color" name="accent1" id="c1"></label><label class="sw">Accent 2<input type="color" name="accent2" id="c2"></label><label class="sw">Accent 3<input type="color" name="accent3" id="c3"></label><label class="sw">Accent 4<input type="color" name="accent4" id="c4"></label></div>
+    <div class="note" id="warn" hidden></div></section>
+  <section><div class="q"><div class="n">4</div><h2>Heading font</h2></div><div class="chips" id="fonts"></div><div class="note" id="notes" hidden></div></section>
+  <div class="build"><div class="txt"><div class="lbl">Copilot will</div><div id="sentence"></div></div><button type="submit">Save the look</button></div>
+  <input type="hidden" name="item_id" id="h_item"><input type="hidden" name="key" id="h_key">
+</div>
+<script>
+(function(){
+  var d; try{ d=JSON.parse(document.getElementById('form-data').textContent); }catch(e){ return; }
+  function $(i){ return document.getElementById(i); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function hx(c,f){ return /^#[0-9a-f]{6}$/i.test(c||'')?c:f; }
+  var F={Default:'"Segoe UI Variable Display","Segoe UI",sans-serif',Serif:'Georgia,"Times New Roman",serif',Condensed:'"Bahnschrift","Arial Narrow",sans-serif',Rounded:'"Nunito","Segoe UI",sans-serif',Mono:'"Cascadia Code",Consolas,monospace'};
+  $('bases').innerHTML=(d.bases||[]).map(function(b,i){ return '<span class="chip"><input type="radio" name="base_look" id="b'+i+'" value="'+esc(b.name)+'"'+(b.name===d.baseLook?' checked':'')+'><label for="b'+i+'"><i>'+b.swatch.map(function(c){return '<b style="background:'+c+'"></b>';}).join('')+'</i>'+esc(b.name)+'</label></span>'; }).join('');
+  $('fonts').innerHTML=(d.fonts||[]).map(function(f,i){ return '<span class="chip"><input type="radio" name="heading_font" id="f'+i+'" value="'+esc(f)+'"'+(f===(d.headingFont||'Default')?' checked':'')+'><label for="f'+i+'" style="font-family:'+F[f]+'">'+esc(f)+'</label></span>'; }).join('');
+  $('f_name').value=d.name||''; $('h_item').value=d.itemId==null?'':d.itemId;
+  ['background','accent1','accent2','accent3','accent4'].forEach(function(k,i){ $('c'+i).value=hx(d[k],['#0B0F1E','#35B6FF','#B880FF','#22D3C5','#FFC845'][i]); });
+  if(d.source) $('found').textContent=d.source; if(d.notes){ $('notes').hidden=false; $('notes').textContent=d.notes; }
+  function val(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); return e?e.value:''; }
+  function lum(h){ var n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255; return .2126*r+.7152*g+.0722*b; }
+  function update(){
+    var S=$('stage'), bg=$('c0').value, base=(d.bases||[]).filter(function(b){return b.name===val('base_look');})[0]||{dark:true};
+    S.style.setProperty('--bg',bg); ['--a1','--a2','--a3','--a4'].forEach(function(p,i){ S.style.setProperty(p,$('c'+(i+1)).value); $('d'+(i+1)).style.background=$('c'+(i+1)).value; });
+    S.style.setProperty('--fg',lum(bg)<.5?'#fff':'#141A31'); S.style.setProperty('--hf',F[val('heading_font')]||F.Default);
+    var w=$('warn'), bad=(base.dark&&lum(bg)>.5)||(!base.dark&&lum(bg)<.5); w.hidden=!bad; w.textContent=bad?'This background fights the '+base.name+' base: pick a '+(base.dark?'dark':'light')+' background or a '+(base.dark?'light':'dark')+' base.':'';
+    $('h_key').value=String($('f_name').value).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    $('sentence').textContent=($('h_item').value?'Update':'Save')+' "'+$('f_name').value+'" on '+val('base_look')+' with a '+val('heading_font').toLowerCase()+' heading font. Sellers can pick it at once.';
+  }
+  $('app').addEventListener('input',update); $('app').addEventListener('change',update); update();
+})();
+</script>
+</body>
+</html>

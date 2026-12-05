@@ -1,0 +1,95 @@
+{
+ "name": "Customer Changes",
+ "url": "Customer Changes",
+ "titleLabel": "Change",
+ "description": "A seller's changes to the official story for one customer. Everything not changed here follows marketing's latest version.",
+ "columns": [
+  {
+   "internalName": "Customer",
+   "displayName": "Customer",
+   "type": "Text"
+  },
+  {
+   "internalName": "Storyline",
+   "displayName": "Storyline",
+   "type": "Text"
+  },
+  {
+   "internalName": "SceneKey",
+   "displayName": "Scene key",
+   "type": "Text"
+  },
+  {
+   "internalName": "Change",
+   "displayName": "Change",
+   "type": "Choice",
+   "choices": [
+    "Rewrite",
+    "Hide",
+    "Add after"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Rewrite"
+   }
+  },
+  {
+   "internalName": "SceneType",
+   "displayName": "Scene type",
+   "type": "Choice",
+   "choices": [
+    "Big numbers",
+    "Messy pile",
+    "Sorted columns",
+    "Before and after",
+    "Make something",
+    "Flow with checkpoints",
+    "Hub and spokes",
+    "Page assembles",
+    "Network",
+    "Shield",
+    "Three stages",
+    "Choices"
+   ]
+  },
+  {
+   "internalName": "Kicker",
+   "displayName": "Kicker",
+   "type": "Text"
+  },
+  {
+   "internalName": "Heading",
+   "displayName": "Heading",
+   "type": "Note"
+  },
+  {
+   "internalName": "Body",
+   "displayName": "Body",
+   "type": "Note"
+  },
+  {
+   "internalName": "Narration",
+   "displayName": "Narration",
+   "type": "Note"
+  },
+  {
+   "internalName": "Stat1Value",
+   "displayName": "Stat 1 value",
+   "type": "Text"
+  },
+  {
+   "internalName": "Stat1Label",
+   "displayName": "Stat 1 label",
+   "type": "Text"
+  },
+  {
+   "internalName": "Visual",
+   "displayName": "Visual data",
+   "type": "Note"
+  },
+  {
+   "internalName": "Reason",
+   "displayName": "Reason",
+   "type": "Note"
+  }
+ ]
+}

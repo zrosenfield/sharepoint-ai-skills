@@ -1,0 +1,169 @@
+{
+ "name": "Scenes",
+ "url": "Scenes",
+ "titleLabel": "Scene",
+ "description": "The scenes of each storyline, in order. Sellers can change scenes marked Seller editable.",
+ "columns": [
+  {
+   "internalName": "Storyline",
+   "displayName": "Storyline",
+   "type": "Text"
+  },
+  {
+   "internalName": "SceneKey",
+   "displayName": "Scene key",
+   "type": "Text"
+  },
+  {
+   "internalName": "SceneOrder",
+   "displayName": "Order",
+   "type": "Number"
+  },
+  {
+   "internalName": "SceneType",
+   "displayName": "Scene type",
+   "type": "Choice",
+   "choices": [
+    "Big numbers",
+    "Messy pile",
+    "Sorted columns",
+    "Before and after",
+    "Make something",
+    "Flow with checkpoints",
+    "Hub and spokes",
+    "Page assembles",
+    "Network",
+    "Shield",
+    "Three stages",
+    "Choices"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Big numbers"
+   }
+  },
+  {
+   "internalName": "Kicker",
+   "displayName": "Kicker",
+   "type": "Text"
+  },
+  {
+   "internalName": "Heading",
+   "displayName": "Heading",
+   "type": "Note"
+  },
+  {
+   "internalName": "Body",
+   "displayName": "Body",
+   "type": "Note"
+  },
+  {
+   "internalName": "Narration",
+   "displayName": "Narration",
+   "type": "Note"
+  },
+  {
+   "internalName": "Stat1Value",
+   "displayName": "Stat 1 value",
+   "type": "Text"
+  },
+  {
+   "internalName": "Stat1Label",
+   "displayName": "Stat 1 label",
+   "type": "Text"
+  },
+  {
+   "internalName": "Stat2Value",
+   "displayName": "Stat 2 value",
+   "type": "Text"
+  },
+  {
+   "internalName": "Stat2Label",
+   "displayName": "Stat 2 label",
+   "type": "Text"
+  },
+  {
+   "internalName": "Source",
+   "displayName": "Source",
+   "type": "Note"
+  },
+  {
+   "internalName": "Visual",
+   "displayName": "Visual data",
+   "type": "Note"
+  },
+  {
+   "internalName": "Screen",
+   "displayName": "Product screen",
+   "type": "Choice",
+   "choices": [
+    "None",
+    "Document library",
+    "Assistant chat",
+    "Approval",
+    "Knowledge base",
+    "Live page",
+    "Image",
+    "Recovery console",
+    "Recovery preview"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "None"
+   }
+  },
+  {
+   "internalName": "ScreenImage",
+   "displayName": "Screen image",
+   "type": "Text"
+  },
+  {
+   "internalName": "Accent",
+   "displayName": "Accent",
+   "type": "Text"
+  },
+  {
+   "internalName": "LinkText",
+   "displayName": "Link text",
+   "type": "Text"
+  },
+  {
+   "internalName": "LinkUrl",
+   "displayName": "Link",
+   "type": "Text"
+  },
+  {
+   "internalName": "SellerEditable",
+   "displayName": "Seller editable",
+   "type": "Boolean"
+  },
+  {
+   "internalName": "Optional",
+   "displayName": "Optional",
+   "type": "Boolean"
+  },
+  {
+   "internalName": "FileCaption",
+   "displayName": "File caption",
+   "type": "Text"
+  },
+  {
+   "internalName": "Camera",
+   "displayName": "Camera",
+   "type": "Choice",
+   "choices": [
+    "Auto",
+    "Aerial",
+    "Street",
+    "Follow",
+    "Orbit"
+   ],
+   "defaultValueFields": {
+    "defaultValue": "Auto"
+   }
+  },
+  {
+   "internalName": "Beat",
+   "displayName": "Beat",
+   "type": "Text"
+  }
+ ]
+}
