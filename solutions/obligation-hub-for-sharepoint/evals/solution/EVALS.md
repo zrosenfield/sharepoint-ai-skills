@@ -4,6 +4,8 @@ Run these on a **disposable test site** loaded with the 11 fictional sample cont
 
 Scripts in this folder are plain Python 3 (no packages); `check_pages.py` also uses Node if it's on the PATH. Each has `--help`, prints a PASS/FAIL table and exits 0 (pass) or 1 (fail). They were tested against the reference build's data and planted defects (35 test cases, all as expected).
 
+Historical results in the table are not a certification of this repository build. The original `fixtures.py`, `dom_stub_test.js`, `contrast.py`, `browser_test.py` and `shoot.py` harnesses were not included in the import. Run `python deploy/pages-src/build.py --test` from the solution folder for the shipped package, filled-page and installer-preflight checks; S-14, S-15 and S-18 still require separate browser/accessibility evaluation.
+
 ## Eval table
 
 | ID | What it checks | How | Pass criteria | Blocking | Baseline (reference build, 2026-11-24) |

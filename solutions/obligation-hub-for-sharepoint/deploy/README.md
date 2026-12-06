@@ -26,7 +26,8 @@ Installs and removes the Obligation Hub on a SharePoint site. Everything is driv
 
 | Option | Default | What it does |
 |---|---|---|
-| `assetsBaseUrl` | `https://raw.githubusercontent.com/zrosenfield/sharepoint-ai-skills/master` | Where the kit files come from (the repository root). If a file can't be fetched, it's skipped and reported. The spec and formats are also embedded in the script, so the lists still get built. |
+| `assetsBaseUrl` | `https://raw.githubusercontent.com/zrosenfield/sharepoint-ai-skills/publish-obligation-hub` | Repository root at the revision containing the kit and top-level skills. Use the same branch or commit as your script; pin a commit for repeatable installs. |
+| `allowPartialAssets` | `false` | Stops before writes if selected skills, context, settings, pages or sample files are unavailable. Set `true` only for an intentional partial install. Spec and formatting fallbacks are embedded. |
 | `sampleData` | `true` | 11 fictional contracts with their key terms, and 2 example routing rules. Every item and file is flagged IsSample = Yes. |
 | `preCapturedSample` | `true` | With `sampleData`: 60 pre-captured obligations and 13 Run Log rows labelled "Demo seed", so the hub is full before any workflow runs |
 | `shiftDatesToToday` | `false` | Moves every sample date by (today − 2026-11-24). The text inside the Word files doesn't move. |
@@ -47,7 +48,7 @@ Installs and removes the Obligation Hub on a SharePoint site. Everything is driv
 
 1. Gets a request digest and checks your permissions: Manage Lists to install, Add Items for pages, and Manage Web for the home page and the site's look.
 2. Refuses, and writes nothing, if any hub list or library already exists: Contracts, Obligations, Obligation Owners, Obligation Types, Exclusions, Run Log or Evidence. If AgentAssets exists, it reuses it.
-3. Fetches the kit files and asks one `confirm()`.
+3. Fetches the kit files, checks selected required assets are present, and asks one `confirm()`. Missing required files stop the default install before any writes.
 4. Creates the lists, then the columns. In a library, multi-line text columns get `UnlimitedLengthInDocumentLibrary="TRUE"`, and Person columns are people-only.
 5. Adds the views. The built-in "All Items" or "All Documents" view becomes the spec's "all" view, so the AllItems.aspx links the pages use keep working. "Open by due date" becomes the default. "My obligations" filters Owner with `Value Type='User'` and `<UserID/>`. The Calendar view is a modern calendar on Due date; if SharePoint refuses it, the script prints how to add it by hand.
 6. Applies the column formatting, then seeds Obligation Types and an Any/Any routing rule that makes you owner and escalation owner.
@@ -69,7 +70,7 @@ Paste `remove-obligation-hub.js` the same way. It lists exactly what it found, a
 
 ## What has and hasn't been tested
 
-The scripts are tested against an in-memory mock of the SharePoint REST endpoints they call. The tests cover payloads, order, refusals, cancel, failure and resume, offline mode, the site's look, and removal. **They haven't been run against a live tenant.** The list design, views, formats, skills and pages were built and checked on a test site through the SharePoint IQ tools (the Cowork path), not through this script. Run it on a test site first.
+The original kit reports historical mock testing, but that full test harness was not included in the import. The repository's focused installer preflight tests run with `node --test evals/solution/deploy-preflight.test.cjs` from the solution folder. They check missing-asset refusal, cancellation, existing-list protection and the explicit partial-install opt-in without changing a site. **The browser scripts have not been run against a live tenant.** The reference lists and pages were built through the SharePoint IQ tools (the Cowork path), not through this script. Run it on a test site first.
 
 ## Maintaining
 

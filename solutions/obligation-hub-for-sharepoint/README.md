@@ -1,26 +1,37 @@
 # Obligation Hub for SharePoint
 
-> **Status: experimental solution sample.** A complete kit for test-site evaluation, not a production-ready contract management system. It was built and tested on a preview-enabled test tenant; deployment and tenant behaviour have not been verified as part of this repository import.
+> **Status: experimental solution sample.** A kit for test-site evaluation, not a production-ready contract management system. The reference hub was built on a preview-enabled test tenant. The browser installer and workflow runtime still need end-to-end tenant validation.
 
 The Obligation Hub turns signed contracts into a register of what you owe and what you're owed. Drop a contract into a SharePoint library and Copilot reads it, lists each obligation with the clause it comes from, routes it to an owner, and reminds people before deadlines. Everything lives on one SharePoint site: lists for the data, Copilot skills for the logic, AI workflows to run them, and pages to see it all.
 
 > **Unofficial, personal and unsupported.** This is my personal side project, not a Microsoft product, template or recommendation. Microsoft hasn't reviewed it and doesn't support it. It doesn't give legal advice: it records what your contracts say, and a person has to check it. Read the script before you run it, try it on a test site first, and use it at your own risk. Issues and pull requests are welcome, but I can't promise a fix.
 
-## Running demo
+![Obligation Hub overview with attention queues and notice windows](assets/screenshots/home.png)
 
-[Open the live Obligation Hub demo](https://microsoft.sharepoint-df.com/sites/zachobligationdemo). The site currently demonstrates Northwind-style fictional contracts and obligations, including 11 contracts, 60 seeded obligations, review-held items, routing rules, run history and the seven hub pages.
+## Start here
 
-| Page | What to show | Live link |
+1. Read [prerequisites](#what-you-need) and [known gaps](docs/known-gaps.md). The complete experience requires preview features; a Copilot licence alone is not enough.
+2. Download the **whole repository from the branch or commit you are reading**, not just this solution folder. The ten skills live in top-level `Skills/` and the installer needs those files too.
+3. Use a disposable SharePoint site and choose [a setup path](#three-ways-to-set-it-up). The browser script fetches assets from `publish-obligation-hub` by default; for a fork or another revision, set `assetsBaseUrl` to that repository root at the same branch or commit.
+4. Finish the [manual steps](#finishing-touches-by-hand), then follow the walkthrough below. Seeded data demonstrates the pages; it does **not** prove that capture or reminders ran.
+
+## Walk through the hub
+
+The supplied fictional sample includes 11 contracts, 60 seeded obligations, review-held items, routing rules and sample run history. Screenshots show a historical reference build; counts and dates change as the register changes. There is no publicly accessible hosted demo and no internal tenant access is needed to read or install this kit.
+
+Open these pages from the navigation on **your installed site**. Paths below are relative to that site, not links to a shared tenant.
+
+| Page | What to show | Site-relative path |
 |---|---|---|
-| Home | Overdue, due-soon, unowned and review queues; notice timeline; workflow health | [Home](https://microsoft.sharepoint-df.com/sites/zachobligationdemo) |
-| My obligations | The native owner-filtered work queue | [My obligations](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/SitePages/MyObligations.html) |
-| Review | Low-confidence obligations held for a person to confirm or exclude | [Review queue](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/SitePages/ReviewQueue.html) |
-| Contract 360 | One contract, its amendments and its related obligations | [Contract 360](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/SitePages/Contract360.html) |
-| Leadership | Open, overdue and high-risk exposure across the register | [Leadership](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/SitePages/Leadership.html) |
-| How it works | Operating loop, roles, limitations and amendment handling | [How it works](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/SitePages/HowItWorks.html) |
-| Settings | Routing, types, exclusions, run history and workflow prompts | [Settings](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/SitePages/Settings.html) |
+| Home | Overdue, due-soon, unowned and review queues; notice timeline; workflow health | `SitePages/Home.html` |
+| My obligations | An owner-selected queue; use the native list's **My obligations** view for signed-in-user filtering | `SitePages/MyObligations.html` |
+| Review | Low-confidence obligations held for a person to confirm or exclude | `SitePages/ReviewQueue.html` |
+| Contract 360 | One contract, its amendments and its related obligations | `SitePages/Contract360.html` |
+| Leadership | Open, overdue and high-risk exposure across the register | `SitePages/Leadership.html` |
+| How it works | Operating loop, roles, limitations and amendment handling | `SitePages/HowItWorks.html` |
+| Settings | Routing, types, exclusions, run history and workflow prompts | `SitePages/Settings.html` |
 
-The most reliable links to the live data are [Obligations](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/Lists/Obligations), [Contracts](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/Contracts/), [Obligation Owners](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/Lists/Obligation%20Owners/AllItems.aspx), [Run Log](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/Lists/Run%20Log/AllItems.aspx) and [AgentAssets](https://microsoft.sharepoint-df.com/sites/zachobligationdemo/AgentAssets/Forms/AllItems.aspx).
+The underlying data is available through **Site contents**: Obligations, Contracts, Obligation Owners, Run Log and AgentAssets. Use the links printed by your installer; do not guess list view addresses from display names.
 
 ### Guided walkthrough
 
@@ -34,7 +45,7 @@ The most reliable links to the live data are [Obligations](https://microsoft.sha
 
 ### Screenshots
 
-These screenshots were captured from the running demo site.
+These screenshots were captured from the preview-enabled reference site. They illustrate the experience, not a public demo or a guarantee of availability in another tenant.
 
 | Home | My obligations |
 |---|---|
@@ -71,7 +82,7 @@ These screenshots were captured from the running demo site.
 - **A Microsoft 365 Copilot licence** for everyone who uses Copilot in SharePoint, runs a quick step or creates a workflow.
 - **For path C only:** Cowork with its SharePoint tools.
 
-You **don't** need a tenant admin, Power Automate, Azure, an app registration or any server. Everything is created with site-owner rights.
+The kit itself needs no Power Automate, Azure, app registration or server. Site-owner rights cover the site changes; a tenant administrator may still need to enable or approve the required preview capabilities.
 
 ## Three ways to set it up
 
@@ -94,7 +105,8 @@ Prefer to click through it yourself? [SETUP.md](SETUP.md) has every step as a co
 
 | Option | Default | What it does |
 |---|---|---|
-| `assetsBaseUrl` | This repository on GitHub (raw files, `master`) | Where the script downloads the kit's files from: the spec, page templates, formats, skills, `SHAREPOINT.md`, the settings template and the sample. Point it at your fork or your own copy. A built-in copy of the spec and formats is the fallback for the list build |
+| `assetsBaseUrl` | This repository on GitHub (raw files, `publish-obligation-hub`) | Repository root at the revision containing this kit. Pin a commit for repeatable installs. Downloads the spec, pages, formats, skills, context, settings and sample |
+| `allowPartialAssets` | `false` | Stops before creating anything if selected skills, context, settings, pages or sample files are missing. Set to `true` only for an intentional partial/list-only evaluation; missing files are reported. Embedded spec and formats remain available as fallbacks |
 | `sampleData` | `true` | Uploads the 11 fictional sample contracts with their key terms (Sample data = Yes) and two example routing rules |
 | `preCapturedSample` | `true` | With `sampleData`, also loads the 60 obligations already captured from those contracts and 13 sample Run Log rows, so the hub has data before any workflow runs |
 | `shiftDatesToToday` | `false` | Moves every sample date forward by the days since 2026-11-24, so items stay overdue or due soon. Dates inside the Word files don't move |

@@ -25,7 +25,7 @@
    "8",
    "0",
    "0",
-   "Retained 8 (Us 5, Counterparty 1, Both 2); held 0; excluded 17: 2.1 service description, 2.2 personnel (general standard), 2.3 change requests (routine), 3.1 fee amount (merged into 3.2), 3.2 our own monthly invoicing, 3.3 taxes, 5.2 CI exclusions (definition), 5.3 duration (merged into 5.1), 6.2 audit costs/conduct (merged), 7.2 insurance no-limitation, 8.1-8.2 liability caps, 9.1 term statement, 9.3 termination for cause, 9.4 survival, 10.1 governing law, 10.2 notices, 10.3-10.5 boilerplate; missing referenced docs: SOWs incl. SOW No. 1 (fees taken from Section 3.1); errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 8 (Us 5, Counterparty 1, Both 2); held 0; excluded 17: 2.1 service description, 2.2 personnel (general standard), 2.3 change requests (routine), 3.1 fee amount (merged into 3.2), 3.2 our own monthly invoicing, 3.3 taxes, 5.2 CI exclusions (definition), 5.3 duration (merged into 5.1), 6.2 audit costs/conduct (merged), 7.2 insurance no-limitation, 8.1-8.2 liability caps, 9.1 term statement, 9.3 termination for cause, 9.4 survival, 10.1 governing law, 10.2 notices, 10.3-10.5 boilerplate; missing referenced docs: SOWs incl. SOW No. 1 (fees taken from Section 3.1); errors: none",
    "2026-11-24T23:00:00Z"
   ],
   [
@@ -38,7 +38,7 @@
    "4",
    "2",
    "0",
-   "Retained 4 (Us 3, Counterparty 0, Both 1); held 0; excluded 10: 1 definitions, 2 renewal statement (term), 3 report content/format (method), Exhibit A illustrative fee table (confirms 3.4 date only), 5 plan confidentiality (context), 6 effect of amendment, 7 authority (representation), 8 governing law/counterparts, 9 entire agreement, Exhibit B notice contacts; superseded: 01-Contoso-MSA.docx §9.2, 01-Contoso-MSA.docx §4.3; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 4 (Us 3, Counterparty 0, Both 1); held 0; excluded 10: 1 definitions, 2 renewal statement (term), 3 report content/format (method), Exhibit A illustrative fee table (confirms 3.4 date only), 5 plan confidentiality (context), 6 effect of amendment, 7 authority (representation), 8 governing law/counterparts, 9 entire agreement, Exhibit B notice contacts; superseded: 01-Contoso-MSA.docx §9.2, 01-Contoso-MSA.docx §4.3; errors: none",
    "2026-11-24T23:03:00Z"
   ],
   [
@@ -51,7 +51,7 @@
    "6",
    "0",
    "0",
-   "Retained 6 (Us 3, Counterparty 2, Both 1); held 0; excluded 16: 2.1 service description, 2.2 support hours, 3.1 fee amount (merged into 3.2), 3.4 late interest (merged into 3.2), 4.2 credit amounts (merged into 4.3), 4.4 credit application (merged), 5.1 data ownership (fact), 5.2 ISO 27001 certification (status, no shall), 6.1 term statement, 6.4 termination for cause/uptime, 7 liability cap, 8.1 governing law, 8.2 force majeure, 8.3 notices, 8.4 entire agreement, Exhibit A service description; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 6 (Us 3, Counterparty 2, Both 1); held 0; excluded 16: 2.1 service description, 2.2 support hours, 3.1 fee amount (merged into 3.2), 3.4 late interest (merged into 3.2), 4.2 credit amounts (merged into 4.3), 4.4 credit application (merged), 5.1 data ownership (fact), 5.2 ISO 27001 certification (status, no shall), 6.1 term statement, 6.4 termination for cause/uptime, 7 liability cap, 8.1 governing law, 8.2 force majeure, 8.3 notices, 8.4 entire agreement, Exhibit A service description; errors: none",
    "2026-11-24T23:06:00Z"
   ],
   [
@@ -64,7 +64,7 @@
    "6",
    "0",
    "0",
-   "Retained 6 (Us 5, Counterparty 0, Both 1); held 0; excluded 15: 2.1 appointment (grant), 2.3 Supplier reserved rights, 3.2 shortfall remedy (merged into 3.1), 3.3 ordering/pricing (routine) and payment terms (points to missing doc), 4.3 Supplier fund use (context), 5.1 trademark license grant (permission, no deadline), 5.2 goodwill, 6.1 term statement, 6.2 termination for cause, 6.3 Supplier inventory repurchase on termination, 7.1 assignment consent (boilerplate), 7.2 Supplier termination right (merged), 8 liability (cites indemnification obligations; none in text), 9.1-9.4 boilerplate/notices, Exhibit A products and pricing; missing referenced docs: dealer credit application (payment terms, 3.3); Supplier brand guidelines (5.1); cooperative marketing guidelines (4.3); errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 6 (Us 5, Counterparty 0, Both 1); held 0; excluded 15: 2.1 appointment (grant), 2.3 Supplier reserved rights, 3.2 shortfall remedy (merged into 3.1), 3.3 ordering/pricing (routine) and payment terms (points to missing doc), 4.3 Supplier fund use (context), 5.1 trademark license grant (permission, no deadline), 5.2 goodwill, 6.1 term statement, 6.2 termination for cause, 6.3 Supplier inventory repurchase on termination, 7.1 assignment consent (boilerplate), 7.2 Supplier termination right (merged), 8 liability (cites indemnification obligations; none in text), 9.1-9.4 boilerplate/notices, Exhibit A products and pricing; missing referenced docs: dealer credit application (payment terms, 3.3); Supplier brand guidelines (5.1); cooperative marketing guidelines (4.3); errors: none",
    "2026-11-24T23:09:00Z"
   ],
   [
@@ -77,7 +77,7 @@
    "5",
    "0",
    "0",
-   "Retained 5 (Us 5, Counterparty 0, Both 0); held 0; excluded 16: 2.1 license grant (250-user cap merged into 2.2), 2.3 additional users (permission; rate merged into 3.2), 3.1 license fee paid at signing, 3.3 taxes, 4.1 support description/hours, 4.4 reinstatement (merged into 4.2), 5.2 audit results/costs (merged into 5.1), 6.1 limited warranty (representation), 6.2 disclaimer, 7 liability cap, 8.1 term statement, 8.2 termination for breach, 9.1 governing law, 9.2 own costs, 9.3 notices, 9.4 entire agreement; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 5 (Us 5, Counterparty 0, Both 0); held 0; excluded 16: 2.1 license grant (250-user cap merged into 2.2), 2.3 additional users (permission; rate merged into 3.2), 3.1 license fee paid at signing, 3.3 taxes, 4.1 support description/hours, 4.4 reinstatement (merged into 4.2), 5.2 audit results/costs (merged into 5.1), 6.1 limited warranty (representation), 6.2 disclaimer, 7 liability cap, 8.1 term statement, 8.2 termination for breach, 9.1 governing law, 9.2 own costs, 9.3 notices, 9.4 entire agreement; errors: none",
    "2026-11-24T23:12:00Z"
   ],
   [
@@ -90,7 +90,7 @@
    "6",
    "0",
    "1",
-   "Retained 6 (Us 1, Counterparty 5, Both 0); held 1: §7 Proseware Inc: return or delete personal data at termination; excluded 14: 1.1-1.4 definitions, 2.1 roles (fact), 2.2 processing details/Annex 1 (description), 2.3 order of precedence, 3.1 security measures/Annex 2 (security-measure table), 3.2 Processor may update measures (permission, no deadline), 4.2 notice content (merged into 4.1), 4.3 our discretion on regulator notices, 5.1 authorized sub-processors (fact), 5.4 good-faith discussion and termination right, 6.3 our own audit right (discretionary), 8.1 term statement, 8.2-8.4 boilerplate, Annex 3 sub-processor list; missing referenced docs: Customer Analytics Services Agreement dated March 15, 2025 (master; incl. Section 11.4) - DPA is a supplement, not an amendment; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 6 (Us 1, Counterparty 5, Both 0); held 1: §7 Proseware Inc: return or delete personal data at termination; excluded 14: 1.1-1.4 definitions, 2.1 roles (fact), 2.2 processing details/Annex 1 (description), 2.3 order of precedence, 3.1 security measures/Annex 2 (security-measure table), 3.2 Processor may update measures (permission, no deadline), 4.2 notice content (merged into 4.1), 4.3 our discretion on regulator notices, 5.1 authorized sub-processors (fact), 5.4 good-faith discussion and termination right, 6.3 our own audit right (discretionary), 8.1 term statement, 8.2-8.4 boilerplate, Annex 3 sub-processor list; missing referenced docs: Customer Analytics Services Agreement dated March 15, 2025 (master; incl. Section 11.4) - DPA is a supplement, not an amendment; errors: none",
    "2026-11-24T23:15:00Z"
   ],
   [
@@ -103,7 +103,7 @@
    "5",
    "0",
    "0",
-   "Retained 5 (Us 5, Counterparty 0, Both 0); held 0; excluded 18: Basic Lease Information table (context), 1.1 premises/parking (permitted use), 1.2 term statement, 2.2 gross lease (fact), 2.3 late charge (merged into 2.1), 3.1 deposit paid at execution, 4.1 permitted use, 4.2 building maintenance (fact), 5.2 waiver of subrogation, 6.1 option terms (merged into 6.2), 6.3 market-rent procedure (merged), 7 holding over (remedy), 8.1 quiet enjoyment, 8.2 governing law, 8.3 notices, 8.4 brokers (representation), 8.5 entire agreement, fixed-expiry item skipped: renewal option window item exists; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 5 (Us 5, Counterparty 0, Both 0); held 0; excluded 18: Basic Lease Information table (context), 1.1 premises/parking (permitted use), 1.2 term statement, 2.2 gross lease (fact), 2.3 late charge (merged into 2.1), 3.1 deposit paid at execution, 4.1 permitted use, 4.2 building maintenance (fact), 5.2 waiver of subrogation, 6.1 option terms (merged into 6.2), 6.3 market-rent procedure (merged), 7 holding over (remedy), 8.1 quiet enjoyment, 8.2 governing law, 8.3 notices, 8.4 brokers (representation), 8.5 entire agreement, fixed-expiry item skipped: renewal option window item exists; errors: none",
    "2026-11-24T23:18:00Z"
   ],
   [
@@ -116,7 +116,7 @@
    "5",
    "0",
    "0",
-   "Retained 5 (Us 3, Counterparty 1, Both 1); held 0; excluded 14: 2.1 purchase and sale, no minimum (fact), 2.3 order acceptance (routine), 2.4 delivery terms, 3.1 fixed prices (fact), 3.4 currency and duties, 4.2 remedies (merged into 4.1), 5.1 term statement, 5.2 termination for cause, 6 liability, 7.1 governing law, 7.2 force majeure, 7.3 notices, 7.4-7.6 boilerplate, Exhibit A price/spec table; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 5 (Us 3, Counterparty 1, Both 1); held 0; excluded 14: 2.1 purchase and sale, no minimum (fact), 2.3 order acceptance (routine), 2.4 delivery terms, 3.1 fixed prices (fact), 3.4 currency and duties, 4.2 remedies (merged into 4.1), 5.1 term statement, 5.2 termination for cause, 6 liability, 7.1 governing law, 7.2 force majeure, 7.3 notices, 7.4-7.6 boilerplate, Exhibit A price/spec table; errors: none",
    "2026-11-24T23:21:00Z"
   ],
   [
@@ -129,7 +129,7 @@
    "4",
    "0",
    "0",
-   "Retained 4 (Us 3, Counterparty 0, Both 1); held 0; excluded 14: 2.1 orders (routine), 2.2 prices (Exhibit A) and payment terms (points to missing doc), 2.3 manufacturer warranties (fact), 2.4 delivery and title, 2.5 returns (routine), 3.1 rebate rate (merged into 3.2), 3.3 rebate survival (merged), 3.4 and Exhibit B illustration, 4.3 MFN exclusions (merged into 4.1), 5.2 effect of expiration (routine orders), 5.3 termination for cause, 6 liability cap, 7.1-7.5 boilerplate/notices, Exhibit A price list; missing referenced docs: Reseller's standard credit terms (payment terms, 2.2); errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 4 (Us 3, Counterparty 0, Both 1); held 0; excluded 14: 2.1 orders (routine), 2.2 prices (Exhibit A) and payment terms (points to missing doc), 2.3 manufacturer warranties (fact), 2.4 delivery and title, 2.5 returns (routine), 3.1 rebate rate (merged into 3.2), 3.3 rebate survival (merged), 3.4 and Exhibit B illustration, 4.3 MFN exclusions (merged into 4.1), 5.2 effect of expiration (routine orders), 5.3 termination for cause, 6 liability cap, 7.1-7.5 boilerplate/notices, Exhibit A price list; missing referenced docs: Reseller's standard credit terms (payment terms, 2.2); errors: none",
    "2026-11-24T23:24:00Z"
   ],
   [
@@ -142,7 +142,7 @@
    "2",
    "0",
    "0",
-   "Retained 2 (Us 0, Counterparty 1, Both 1); held 0; excluded 16: 1.1 scope (service description), 1.2 commercial model, no fees (fact), 1.3 hours, 1.4 uniforms and badges, 1.5 signage, 2.1 points of contact, 2.2 catering orders and invoice address, 2.3 good-faith cooperation, 2.4 feedback (discretionary), 2.5 building access, 3.1 food permit (status, no shall), 4.1 term statement, 4.3 termination for cause, 4.4 equipment removal on termination, 5.1-5.8 boilerplate, Exhibits A-B descriptions; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 2 (Us 0, Counterparty 1, Both 1); held 0; excluded 16: 1.1 scope (service description), 1.2 commercial model, no fees (fact), 1.3 hours, 1.4 uniforms and badges, 1.5 signage, 2.1 points of contact, 2.2 catering orders and invoice address, 2.3 good-faith cooperation, 2.4 feedback (discretionary), 2.5 building access, 3.1 food permit (status, no shall), 4.1 term statement, 4.3 termination for cause, 4.4 equipment removal on termination, 5.1-5.8 boilerplate, Exhibits A-B descriptions; errors: none",
    "2026-11-24T23:27:00Z"
   ],
   [
@@ -155,7 +155,7 @@
    "7",
    "0",
    "0",
-   "Retained 7 (Us 7, Counterparty 0, Both 0); held 0; excluded 14: letterhead/background, 1.1 commitment (Bank undertaking), 1.2 and 1.5 definitions, 1.3 purpose (permitted use), 1.4 advance requests (routine, permission), 2.1 interest rate (merged into 2.2), 2.4 closing fees (met at signing), 2.5 prepayment (discretionary), 6.1 events of default (used for risk), 6.2 remedies, 7.1 governing law, 7.2 counterparts, 7.3 entire agreement, 7.4 jury waiver; errors: none",
+   "Demo seed (pre-captured sample loaded by the installer; capture-obligations output from the test run). Retained 7 (Us 7, Counterparty 0, Both 0); held 0; excluded 14: letterhead/background, 1.1 commitment (Bank undertaking), 1.2 and 1.5 definitions, 1.3 purpose (permitted use), 1.4 advance requests (routine, permission), 2.1 interest rate (merged into 2.2), 2.4 closing fees (met at signing), 2.5 prepayment (discretionary), 6.1 events of default (used for risk), 6.2 remedies, 7.1 governing law, 7.2 counterparts, 7.3 entire agreement, 7.4 jury waiver; errors: none",
    "2026-11-24T23:30:00Z"
   ],
   [
@@ -168,7 +168,7 @@
    "0",
    "55",
    "3",
-   "Demo seed run following assign-obligation-owners. Assigned 55 confirmed items to Avery Chen using the routing rules. The 3 items held in Needs review get an owner once someone confirms them.",
+   "Demo seed (pre-captured sample loaded by the installer; assign-obligation-owners output from the test run). Assigned 55 confirmed items to the person who installed the hub via rule 'Default - all obligations'. Held items in Needs review are not assigned.",
    "2026-11-24T23:40:00Z"
   ],
   [
@@ -181,7 +181,7 @@
    "0",
    "60",
    "0",
-   "Demo seed run following sweep-obligations. Open: 28 no date, 20 upcoming, 6 due soon, 4 overdue. No reminders sent (seed run).",
+   "Demo seed (pre-captured sample loaded by the installer; sweep-obligations output from the test run, as of 2026-11-24). Open: 28 no date, 20 upcoming, 6 due soon, 4 overdue. No reminders sent (seed run).",
    "2026-11-24T23:45:00Z"
   ]
  ]

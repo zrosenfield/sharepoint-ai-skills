@@ -15,7 +15,7 @@ On a **disposable test site** only, never on a hub people use: the evals load fi
 
 ## Order
 
-1. **Before upload:** page checks on the filled pages: S-13 (`check_pages.py`), S-14 and S-15 (the page tests shipped with the page sources).
+1. **Before upload:** run `python deploy/pages-src/build.py --test` from the solution folder to rebuild pages and check packaging, filled pages (S-13) and installer preflight. The original S-14/S-15 DOM-stub and contrast harnesses were not included; evaluate behaviour and accessibility separately.
 2. **Build the empty hub** (setup skill, deploy script or [../prompts/build-from-scratch.md](../prompts/build-from-scratch.md)), then S-01 to S-04 and **S-17 (empty hub pages) before any sample data**.
 3. **Load the sample by capture:** upload the 11 contracts from `sample-data/contracts` (base before amendment) and let the Capture workflows run, or run Re-capture on each. Export Obligations, then S-05 to S-09 and S-11 (`check_invariants.py`, `score_capture.py`). Then S-12 (re-capture all; compare) and S-10 on the second site.
 4. **Pages on the site:** S-16.
@@ -26,7 +26,11 @@ On a **disposable test site** only, never on a hub people use: the evals load fi
 
 If the reference date isn't 2026-11-24, regenerate the usage answers first: `python3 usage/expected_answers.py --today <date> --out usage/expected/expected_answers-<date>.json`, and run `check_invariants.py --today <date>`.
 
-## What "ship" means
+## What sharing this sample means
+
+The repository can be shared as an **experimental source kit**, with the unmeasured results below disclosed. Offline package checks do not certify the installer, capture accuracy or workflow runtime on a tenant. The original kit reports historical tests whose harnesses are not all included in this import; do not present those results as checks run from this repository.
+
+## What production readiness means
 
 A build ships when **all blocking solution evals pass** (every row marked Blocking = Yes in [solution/EVALS.md](solution/EVALS.md)) **and** the usage suite scores **≥ 80%** with no task scoring 0 on Correctness or Safety. Publish the results file with the build, and keep [../docs/known-gaps.md](../docs/known-gaps.md) in step with what the evals found.
 

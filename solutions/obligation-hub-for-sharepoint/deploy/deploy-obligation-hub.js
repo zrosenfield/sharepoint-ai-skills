@@ -35,7 +35,8 @@
 
   // ---- Options: change these before you paste if you like -------------------------------------
   const OPTIONS = {
-    assetsBaseUrl: "https://raw.githubusercontent.com/zrosenfield/sharepoint-ai-skills/master", // repo root
+    assetsBaseUrl: "https://raw.githubusercontent.com/zrosenfield/sharepoint-ai-skills/publish-obligation-hub", // repo root
+    allowPartialAssets: false, // explicitly opt in to a partial install when selected kit files are unavailable
     sampleData: true,          // 11 fictional contracts (with key terms) and 2 example routing rules
     preCapturedSample: true,   // with sampleData: 60 obligations + 13 Run Log rows, so the hub is full before any workflow runs
     shiftDatesToToday: false,  // move every sample date by (today - 2026-11-24); the text inside the Word files doesn't move
@@ -255,6 +256,22 @@
     const nPages = pagesToDo.filter((p) => fetched.pages[p.name]).length;
     const nContracts = Object.keys(fetched.contracts).filter((k) => fetched.contracts[k]).length;
     const nTypes = SPEC.seeds.obligationTypes.rows.length;
+    const requiredMissing = skillFiles.filter((sf) => !fetched.skills[sf.path]).map((sf) => sf.path);
+    requiredMissing.push(...pagesToDo.filter((p) => !fetched.pages[p.name]).map((p) => p.template));
+    if (!OPTIONS.pagesOnly) {
+      if (!siteContext) requiredMissing.push(AA.siteContext.source);
+      if (!settingsTemplate) requiredMissing.push(AA.settings.source);
+      if (withSample) requiredMissing.push(...SPEC.sampleData.contracts.items.filter((c) => !fetched.contracts[c.fileName]).map((c) => c.file));
+      if (withPreCaptured) {
+        if (!Array.isArray(sampleObligations)) requiredMissing.push(SPEC.sampleData.obligations.source);
+        if (!Array.isArray(sampleRunLog)) requiredMissing.push(SPEC.sampleData.runLog.source);
+      }
+    }
+    if (requiredMissing.length && !OPTIONS.allowPartialAssets) {
+      throw new Error("Required kit files are unavailable or invalid: " + requiredMissing.join(", ") +
+        ". Nothing was changed. Set assetsBaseUrl to the repository root at the branch or commit containing this kit, then retry. " +
+        "Use allowPartialAssets: true only if you intentionally want an incomplete install.");
+    }
 
     // ---- 6. One question, then go ------------------------------------------------------------------
     const toCreate = LISTS.filter((L) => !L.existing).map((L) => L.title);

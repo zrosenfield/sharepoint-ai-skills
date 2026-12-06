@@ -23,6 +23,7 @@ import snapshots
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 DIST = HERE / "dist"
+TEMPLATES = HERE.parent / "pages"
 MAX_BYTES = 300 * 1024
 
 PAGES = [
@@ -261,7 +262,7 @@ def write_tokens(used):
             for k, v in TOKENS.items()
         ],
     }
-    (HERE / "tokens.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    (TEMPLATES / "tokens.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -273,6 +274,7 @@ def main():
         "mark": read("shared/hubmark.html").strip(), "footer": read("shared/footer.html").strip(),
     }
     DIST.mkdir(exist_ok=True)
+    TEMPLATES.mkdir(exist_ok=True)
     used, ok = {}, True
     print(f"{'page':<22}{'bytes':>9}  scripts  json  tokens")
     for page in PAGES:
@@ -281,6 +283,7 @@ def main():
             ok = False
             continue
         html = build_page(page, snaps, shared)
+        (TEMPLATES / f"{page['name']}.template.html").write_text(html, encoding="utf-8")
         out = DIST / f"{page['name']}.html"
         out.write_text(html, encoding="utf-8")
         res = verify(out, html)
@@ -303,11 +306,10 @@ def main():
 
 
 def run_tests():
-    """fixtures -> DOM-stub tests (dist + installed) -> contrast; add --browser for headless Chromium."""
-    steps = [["python3", "tests/fixtures.py"], ["node", "tests/dom_stub_test.js", "dist"],
-             ["node", "tests/dom_stub_test.js", "installed"], ["python3", "tests/contrast.py"]]
-    if "--browser" in sys.argv:
-        steps.append(["python3", "tests/browser_test.py"])
+    """Run the shipped offline package and installer-preflight checks."""
+    evals = HERE.parents[1] / "evals" / "solution"
+    steps = [[sys.executable, str(evals / "test_kit.py")],
+             ["node", "--test", str(evals / "deploy-preflight.test.cjs")]]
     for cmd in steps:
         r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
         tail = (r.stdout.strip().splitlines() or [""])[-1]

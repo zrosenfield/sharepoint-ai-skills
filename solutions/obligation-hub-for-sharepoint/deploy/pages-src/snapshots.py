@@ -1,32 +1,26 @@
 """Builds the SAMPLE snapshots embedded in every Obligation Hub page.
 
-The snapshots mirror what is loaded on the live demo site, so the offline view
-matches it:
-  Obligations  ../site/loaded_obligations_risk.json (NewRisk is used as Risk; IDs 1..n in file order;
-               Owner and EscalationOwner are the sample owner on confirmed items that are not
-               "Not applicable", which is what Assign owners did on the site; everything else as in the file)
-  Contracts    ../samples/contracts-manifest.json (the key terms filled in on the site)
-  Run Log      ../capture-run/runlog.json plus the Assign owners and Daily sweep seed runs of 2026-11-24
-  Owners       the routing rules in ../seed/obligation-owners.demo.json, with the owner shown by name
+The snapshots use the kit's shipped sample-data: pre-captured-obligations.json,
+contracts-manifest.json and run-log-seed.json. IDs are assigned in file order;
+confirmed items that are not "Not applicable" use the fictional sample owner.
+Owners show the default and two example routing rules.
 Output shape mirrors the live-data contract ({headers:[...], rows:[[...]]}) with every value as TEXT,
 so the pages read snapshot and live rows through exactly the same parser.
 All companies, people and contracts are fictional sample data.
 """
 import json
-from collections import Counter
 from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KIT = HERE.parent
-SAMPLES = KIT / "samples"
-OBLIGATIONS_SRC = KIT / "site" / "loaded_obligations_risk.json"
-RUNLOG_SRC = KIT / "capture-run" / "runlog.json"
+KIT = HERE.parents[1]
+SAMPLES = KIT / "sample-data"
+OBLIGATIONS_SRC = SAMPLES / "pre-captured-obligations.json"
+RUNLOG_SRC = SAMPLES / "run-log-seed.json"
 REFERENCE_DAY = date(2026, 11, 24)
 SAMPLE_OWNER = "Avery Chen"
 
-# ContractLink is left out: it is an absolute URL to the demo site (the pages carry no absolute
-# URLs and never read the column). NewRisk replaces Risk.
+# ContractLink is left out: page links are filled for the target site at install time.
 OBLIGATION_HEADERS = [
     "ID", "Title", "ContractName", "Counterparty", "ObligationText", "ClauseRef", "SourceClause",
     "Party", "Category", "TriggerType", "Recurrence", "DueDate", "TriggerEvent", "Owner",
@@ -43,7 +37,7 @@ RUNLOG_HEADERS = [
     "ItemsUpdated", "ItemsHeld", "Details", "RunAt",
 ]
 OWNER_HEADERS = ["ID", "Title", "Category", "BusinessUnit", "Counterparty", "Owner", "EscalationOwner", "Notify"]
-OWNER_RULES = [  # ../seed/obligation-owners.demo.json
+OWNER_RULES = [
     ("Default - all obligations", "Any"),
     ("Finance - payments", "Payment"),
     ("Legal - notices and renewals", "Notice & renewal"),
@@ -107,7 +101,6 @@ def build():
     for i, r in enumerate(loaded, start=1):
         d = dict(r)
         d["ID"] = i
-        d["Risk"] = r["NewRisk"]
         d["Owner"] = d["EscalationOwner"] = SAMPLE_OWNER if assigned(r) else ""
         obligations.append([_txt(d.get(h)) for h in OBLIGATION_HEADERS])
 
@@ -122,22 +115,6 @@ def build():
         ])
 
     runlog = [[_txt(i if h == "ID" else r.get(h)) for h in RUNLOG_HEADERS] for i, r in enumerate(captures, start=1)]
-    n_assigned = sum(1 for r in loaded if assigned(r))
-    held = sum(1 for r in loaded if r.get("ReviewState") == "Needs review")
-    timing = Counter(r.get("Timing") for r in loaded if r.get("Status") not in ("Fulfilled", "Waived", "Not applicable"))
-    seed = [
-        ("Assign owners - demo seed", "Assign owners", "0", str(n_assigned), str(held),
-         f"Demo seed run following assign-obligation-owners. Assigned {n_assigned} confirmed items to {SAMPLE_OWNER} "
-         f"using the routing rules. The {held} items held in Needs review get an owner once someone confirms them.",
-         "2026-11-24T23:40:00Z"),
-        ("Daily sweep - demo seed", "Daily sweep", "0", str(len(loaded)), "0",
-         f"Demo seed run following sweep-obligations. Open: {timing['No date']} no date, {timing['Upcoming']} upcoming, "
-         f"{timing['Due soon']} due soon, {timing['Overdue']} overdue. No reminders sent (seed run).",
-         "2026-11-24T23:45:00Z"),
-    ]
-    for title, workflow, created, updated, held_n, details, at in seed:
-        runlog.append([str(len(runlog) + 1), title, workflow, "Succeeded", "", "", created, updated, held_n, details, at])
-
     owners = [[str(i), title, category, "Any", "", SAMPLE_OWNER, SAMPLE_OWNER, "Both"]
               for i, (title, category) in enumerate(OWNER_RULES, start=1)]
 

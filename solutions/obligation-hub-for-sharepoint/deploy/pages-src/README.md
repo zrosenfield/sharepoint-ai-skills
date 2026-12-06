@@ -8,6 +8,8 @@ python3 build.py
 
 This rebuilds `../pages/<Name>.template.html` and `../pages/tokens.json` from `src/`. It checks that each inline script parses in Node, that every JSON block parses, that each page is under 300 KB with no external URLs or forbidden APIs, and that every `{{TOKEN}}` is documented. You need Python 3 and Node.
 
+Use `python build.py --test` to also run the shipped offline package and installer-preflight tests. These validate filled pages against a fictional site's IDs and URLs; they do not replace browser, accessibility or live-tenant workflow evaluation. The original DOM-stub, contrast and browser test harnesses were not included in the imported kit.
+
 | Folder | Holds |
 |---|---|
 | `src/shared/` | `base.css`, `core.js` (live-data and snapshot loading, formatting, helpers), the icon sprite, the hub mark and the footer |

@@ -14,8 +14,8 @@ leadership-digest, mark-fulfilled), and an in-page menu of hub pages (the pages 
 site navigation is the only navigation, so add the pages there).
 Template files named <Page>.template.html count as <Page>.
 
-Runtime behaviour (live badge, empty-list state, contrast) is covered by the page tests shipped with the
-page sources (DOM-stub and contrast tests) and by S-16 on the site; see EVALS.md.
+Runtime behaviour (live badge, empty-list state, contrast) needs separate browser and tenant checks.
+The original DOM-stub and contrast harnesses were not included in this import; see EVALS.md.
 
 Sample run:
   python3 check_pages.py filled-pages/ --site-url https://<tenant>.sharepoint.com/sites/<site>
