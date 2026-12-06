@@ -9,7 +9,7 @@ Everything here is **fictional**. The company that owns the hub is **Northwind T
 | `contracts/*.docx` | 11 short Word contracts (roughly 900 to 1,450 words each): an MSA and its amendment, cloud hosting, distribution, software licence and support, data processing, office lease, supply, reseller, facilities services and a revolving credit facility. |
 | `contracts-manifest.json` | Each contract's key terms (counterparty, type, Northwind's role, effective and expiry dates, auto-renewal, notice period, governing law, value, business unit, and what it amends). The deploy script writes these to the Contracts library columns. |
 | `answer-key.json`, `answer-key.md` | What a correct capture should produce, row by row: 69 rows across the 11 documents. 55 should be tracked, 3 held for review, 9 excluded and 2 superseded. The `.md` version has summary tables and the conventions. |
-| `pre-captured-obligations.json` | 60 obligations captured from these contracts by the `capture-obligations` skill in the kit's test run. The deploy script loads them (`preCapturedSample: true`), so the hub is populated before any workflow runs. Of the 60, 55 are confirmed and open, 3 are held in Needs review, and 2 are Not applicable because the amendment superseded them. |
+| `pre-captured-obligations.json` | 60 reference obligations based on the historical capture run, with risk recalibration and two missing-document holds added by hand. This is a curated demo register, not an untouched run of the current skill. The deploy script loads it (`preCapturedSample: true`), so the hub is populated before any workflow runs. Of the 60, 55 are confirmed and open, 3 are held in Needs review, and 2 are Not applicable because the amendment superseded them. |
 | `run-log-seed.json` | 13 Run Log rows to go with them: 11 Capture runs, one Assign owners run and one Daily sweep run. Every `Details` value starts with **"Demo seed"**, so you can tell them from real runs. |
 | `generator/` | The Python that writes the contracts, the manifest and the answer key. |
 
@@ -45,7 +45,7 @@ Every date is relative to a reference "today" of **2026-11-24**. On that day, th
 
 Run `python3 generator/build.py` from this folder. It needs `python-docx` and `python-dateutil`. The generator is deterministic, with its "today" fixed in `generator/lib.py`, so it rebuilds `contracts/`, `contracts-manifest.json`, `answer-key.json` and `answer-key.md`, then self-checks them.
 
-`pre-captured-obligations.json` and `run-log-seed.json` aren't generated. They're the output of a capture run. If you change the contracts, re-capture them on a test site (Re-capture obligations quick step), export the Obligations and Run Log rows into these files with the same field names, and keep "Demo seed" at the start of each `Details`.
+`pre-captured-obligations.json` and `run-log-seed.json` aren't generated. They are curated reference data based on historical runs; see [the evaluation baseline](../evals/README.md#baseline-the-reference-build-2026-11-24). If you change the contracts, re-capture them on a test site (Re-capture obligations quick step), export the Obligations and Run Log rows into these files with the same field names, and keep "Demo seed" at the start of each `Details`. Record any manual corrections separately rather than reporting them as capture accuracy.
 
 ## Remove it
 

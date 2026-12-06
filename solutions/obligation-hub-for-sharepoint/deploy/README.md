@@ -2,7 +2,7 @@
 
 Installs and removes the Obligation Hub on a SharePoint site. Everything is driven by [`spec.json`](spec.json).
 
-> Unofficial, personal and unsupported. Not a Microsoft product. See the [README](../README.md).
+> Experimental, unofficial, personal and unsupported. Not a Microsoft product; not reviewed or supported by Microsoft. Not legal advice. See the [README](../README.md).
 
 | File | What it is |
 |---|---|

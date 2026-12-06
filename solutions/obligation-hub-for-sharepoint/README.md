@@ -80,7 +80,7 @@ These screenshots were captured from the preview-enabled reference site. They il
 - **A SharePoint site where you're an owner.** Use a test site first.
 - **A tenant with the preview features turned on.** SharePoint AI workflows, HTML pages with live list data and Copilot site skills are preview features that may not be available in your tenant yet.  On other tenants the lists, views, formatting and quick steps still work; the automation and pages may not. See [known gaps](docs/known-gaps.md#11-preview-platform-features).
 - **A Microsoft 365 Copilot licence** for everyone who uses Copilot in SharePoint, runs a quick step or creates a workflow.
-- **For path C only:** Cowork with its SharePoint tools.
+- **For path C only:** Cowork with its SharePoint tools. The optional generated-job path additionally needs a compatible helper/runner, which is not included; the prose prompts do not require that runner.
 
 The kit itself needs no Power Automate, Azure, app registration or server. Site-owner rights cover the site changes; a tenant administrator may still need to enable or approve the required preview capabilities.
 

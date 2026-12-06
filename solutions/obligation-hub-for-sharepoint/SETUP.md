@@ -1,8 +1,8 @@
-# Manual setup (site owner, no admin)
+# Manual setup (site owner)
 
 This guide builds the Obligation Hub step by step, for a site owner who'd rather not run the deploy script. It's prompt-first: each step gives a prompt to paste into **Copilot in SharePoint** on the hub site, a fallback if the prompt doesn't work, and a "Check it worked" line. Allow 60 to 90 minutes. Pieces marked *optional* can be skipped.
 
-> Unofficial, personal and unsupported. Not a Microsoft product, and not legal advice. See the [README](README.md).
+> Experimental, unofficial, personal and unsupported. Not a Microsoft product; not reviewed or supported by Microsoft. Not legal advice. Site-owner rights cover the site changes, but a tenant administrator may need to enable or approve the preview features. See the [README](README.md).
 
 Shortcut: steps 2 to 7 are exactly what the [`setup-obligation-hub`](../../Skills/setup-obligation-hub/) skill does in one go. Upload that skill (step 8 explains how), ask Copilot "Set up the Obligation Hub on this site", and jump to step 8. The full schema, with every view filter, is in that skill's [references/schema.md](../../Skills/setup-obligation-hub/references/schema.md).
 

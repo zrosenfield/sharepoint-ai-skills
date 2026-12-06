@@ -4,7 +4,7 @@
     python3 build.py
 
 Reads shared sources from src/, inlines CSS, JS, the icon sprite and the
-sample snapshots, and writes one standalone HTML file per page to dist/.
+sample snapshots, and writes standalone pages to dist/ and ../pages/*.template.html.
 The pages carry no navigation bar: SharePoint's site navigation is the one
 primary nav. Each page shows only a quiet "Obligation Hub" mark (no links).
 Then it verifies every page: each inline script parses in Node
@@ -266,6 +266,8 @@ def write_tokens(used):
 
 
 def main():
+    if "--browser" in sys.argv:
+        sys.exit("The original browser test harness is not included. Run --test for offline checks and evaluate the pages in a browser separately.")
     snaps = snapshots.build()
     for k, v in snaps.items():
         (SRC / "data" / f"{k}.json").write_text(json.dumps(v, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

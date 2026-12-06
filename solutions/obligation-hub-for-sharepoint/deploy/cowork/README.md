@@ -2,7 +2,7 @@
 
 For people who use Cowork with the SharePoint IQ tools and would rather not paste a script into the browser console. Two small Python scripts turn [`../spec.json`](../spec.json) into **job files**: ordered lists of SharePoint IQ tool calls that a Cowork helper runs one by one. You approve each write as it runs.
 
-> Unofficial, personal and unsupported. Not a Microsoft product. See the [README](../../README.md).
+> Experimental, unofficial, personal and unsupported. Not a Microsoft product; not reviewed or supported by Microsoft. Not legal advice. See the [README](../../README.md).
 
 The `setup-obligation-hub` skill covers the same ground in prose if you'd rather just ask Copilot or Cowork to build it. This path is more exact: every argument comes from the spec, in the shapes that worked when the hub was first built.
 
@@ -12,6 +12,8 @@ The `setup-obligation-hub` skill covers the same ground in prose if you'd rather
 - Cowork with the SharePoint IQ tools, and a helper that runs a job file. A job file is a JSON array of `{"label", "mode": "call", "tool", "arguments", "argFiles"}`, where each `argFiles` entry names a local file whose text becomes that argument (for example a skill's `SKILL.md`).
 - Python 3 to run `build_jobs.py` and `fill_pages.py`. They use only the standard library.
 - A local copy of this repository. The jobs point at files in it.
+
+The job runner/helper is **not included** in this kit. If your Cowork environment cannot execute that job format, use the prose installation prompts or the browser script instead; generating JSON jobs alone does not deploy anything.
 
 **The job files hold your site key and list IDs. Write them to a folder outside the repository** (the examples use `../live/`) and don't commit them.
 

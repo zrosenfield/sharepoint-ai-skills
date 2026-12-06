@@ -1,6 +1,6 @@
 # Obligation Hub
 
-This site is an Obligation Hub: a register of what our signed contracts require, who owes it, by when, and who owns it. Contracts go in the Contracts library; site skills capture their obligations into the Obligations list, route them to owners, and remind people before deadlines. It's an unofficial community sample, not a Microsoft product, and it doesn't give legal advice.
+This site is an Obligation Hub: a register of what our signed contracts require, who owes it, by when, and who owns it. Contracts go in the Contracts library; site skills capture their obligations into the Obligations list, route them to owners, and remind people before deadlines. It's an experimental, unofficial and unsupported personal sample, not a Microsoft product. Microsoft has not reviewed it and does not support it. It does not give legal advice; a person must check the captured obligations.
 
 Settings live in `AgentAssets/Config/hub-settings.json`: `ourCompany` (who "Us" is), `siteUrl`, `timeZone`, `dueSoonDays` and the leadership recipients. Read it before answering anything about dates or parties.
 

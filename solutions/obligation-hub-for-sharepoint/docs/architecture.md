@@ -1,6 +1,6 @@
 # Architecture
 
-One SharePoint site holds everything: the lists are the data, the skills are the logic, AI workflows and quick steps run the skills, and the pages and Copilot read the lists. There's no server, database, Power Automate flow or custom code running in the tenant.
+One SharePoint site holds everything: the lists are the data, the skills are prose instructions, AI workflows and quick steps run the skills, and the pages and Copilot read the lists. There is no separate server, external database or Power Automate flow. The custom HTML pages contain browser-side JavaScript, and the optional installer runs JavaScript in the site owner's browser; the skills themselves do not execute code.
 
 ## Components
 
