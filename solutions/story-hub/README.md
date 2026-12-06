@@ -22,7 +22,7 @@ Two fictional sample storylines demonstrate the **City** and **Network** worlds:
 workflows, customers and product screens are illustrative, not benchmarks or
 feature commitments. The player is not tied to one product.
 
-![A fictional sample storyline in the Story Hub player](docs/images/01-opening.png)
+![Story Hub: edit a list item, then rebuild and republish the shared story. Fictional sample content.](docs/images/social-card.png)
 
 ## What you get
 

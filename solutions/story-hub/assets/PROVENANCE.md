@@ -14,3 +14,9 @@ The `.b64` files are transport copies of their adjacent binary files, not
 independent assets. Documentation images are generated from the fictional
 sample rather than customer data. Product visuals are illustrative and are
 not evidence of feature availability or performance.
+
+The documentation social card adapts the creator-supplied
+`x-threads-image.png` layout. Its branded screenshot and performance claims
+were replaced with an illustrative list editor and the fictional sample's
+`10-stays-live.png` screenshot. Shared stories require rebuilding and
+republishing; changed customer details require a new copied link.
